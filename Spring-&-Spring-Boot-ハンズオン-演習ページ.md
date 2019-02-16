@@ -1,5 +1,7 @@
 # Spring & Spring Boot ハンズオン 演習ページ
 
+# TODO シーケンス図を用意する
+
 ## 演習0 SPRING INITIALIZRで最小限のプロジェクトを始めよう
 ### 演習0-1 プロジェクトのダウンロードとインポートをしよう
 以下のURLにアクセスしてください。
@@ -69,11 +71,11 @@ Webアプリケーションを作るために必要なStarterをspring-boot-star
 # TODO設定方法かく
 
 ### 演習1-2 他のMavenの設定を確認しよう（編集不要）
-`<dependencies> ~ </dependencies>`の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
-
-`spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
+`<dependencies> ~ </dependencies>`の間に`lombok`と`spring-boot-starter-thymeleaf`が設定済みであることを確認して下さい。
 
 `lombok`はSpringとは関係のないライブラリで、getterメソッドやsetterメソッドなどを書く手間を省略するために設定してあります。
+
+`spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
 
 ## 演習3 使用するリソースを確認しよう
 ### 演習3-1 天気予報リソースクラスを確認しよう（編集不要）
@@ -125,10 +127,34 @@ cityパラメータが省略された時は東京の天気を取得すること�
 ここに現時点のコントローラクラスの姿をかく
 ```
 
-## 演習5 サービス層のConfigファイルを作成しよう
-### 演習5-1 Configファイルの設定をしよう
+## 演習5 サービス層のConfigurationファイルを作成しよう
+### 演習5-1 Configurationファイルの設定をしよう
+以下のファイルを開いて下さい。
+
+src/main/java/com/example/weatherforecast/service/ServiceConfiguration.java
+
+このファイルはサービス層で使うクラスのBean定義をするクラスです。
+
+SpringがConfigurationファイルだと気づけるように`@Configuration`アノテーションを付けて下さい。
+
 ### 演習5-2 RestTemplateをBean定義しよう
- -　RestTemplateの詳細はあとで
+
+今回はSpringのRestTemplateクラスをBean定義します。
+
+restTemplateメソッドを確認してください。
+
+Bean登録したいRestTemplateをnewして返しています。
+
+RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラスです。
+
+今回は外部の天気予報APIを呼び出すために使用します。
+
+今回は特に初期化処理は行わずにインスタンスの生成だけして返していますが、newしたインスタンスに対して初期値の設定などをしてからBean定義することも可能です。
+
+例えばタイムアウト時間を独自に設定したいときなどです。
+
+SpringにBean定義してほしいものだとわかるようにrestTemplateメソッドに`@Bean`アノテーションを付けてください。
+
 
 ## 演習6 サービス層を作成してインジェクションしよう
 ### 演習6-1 サービスの設定をしよう
