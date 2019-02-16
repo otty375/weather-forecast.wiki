@@ -69,7 +69,7 @@ Webアプリケーションを作るために必要なStarterをspring-boot-star
 # TODO設定方法かく
 
 ### 演習1-2 Mavenの設定を確認しよう
-<dependencies> ~ </dependencies>の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
+`<dependencies> ~ </dependencies>`の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
 
 `spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
 
