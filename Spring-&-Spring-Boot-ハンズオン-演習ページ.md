@@ -16,7 +16,7 @@ IntelliJ IDEAでのインポート方法：
 
 `File -> New -> Project from Existing Sources...` でdemoフォルダを選択して `Open`
 
-キャプチャはる
+#　TODOキャプチャはる
 
 ### 演習0-2 プロジェクトの内容物を確認しよう
 - mvnw
@@ -24,6 +24,7 @@ IntelliJ IDEAでのインポート方法：
   - そもそもMavenとは
     - Javaのプロジェクト管理ツール。テストやコンパイルやjarの生成など行ってくれる
   - 端末にMavenをインストールしなくても実行できる
+  - (Tips)Maven以外にもgradleというツールがあります
 - pom.xml
   - Mavenの設定ファイル
   - dependencies：依存パッケージを設定するところ
@@ -39,15 +40,38 @@ IntelliJ IDEAでのインポート方法：
   - アプリケーションのエントリーポイント
   - @SpringBootApplicationアノテーションの中身を見てみよう
     - Mac: commandを押しながらクリック
+#　TODO windows
 
-## 演習1 ここからは実装済みのプロジェクトを穴埋め形式で実装してもらう
-- IDEでMavenプロジェクトとして開く
-- mavenビルドの準備
-  - IntelliJの自動読み込みをONにpomの変更を自動で読み込むようにすると便利
+## 演習1 weather-forecastプロジェクトを実装していこう
 
-- （穴埋め）spring-boot-starter-webを追加してもらう
-- lombok, thymeleafは既に書いてあって説明だけする
-  - maven以外にもgradleでやる方法があるということも触れる
+### 演習1-1 Mavenの設定を追加しよう
+weather-forecast-handsonフォルダ配下のファイルを編集していきます。
+
+IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
+
+weather-forecast-handson/pom.xmlを開いて下さい。
+
+Webアプリケーションを作るために必要なStarterをspring-boot-starter-webを追加します。
+
+<dependencies> ~ </dependencies>の間に以下の設定をコピペして下さい。
+
+```
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+
+(Tips)pom.xmlの自動インポート設定をONにするとpom.xmlを修正するだけで自動でパッケージをインストールしてくれます。
+#　TODO 設定方法かく
+
+### 演習1-2 Mavenの設定を確認しよう
+<dependencies> ~ </dependencies>の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
+
+`spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
+
+`lombok`はSpringとは関係のないライブラリで、getterメソッドやsetterメソッドなどを書く手間を省略するために設定してあります。
+
 ## 演習3 リソースの作成
 - 作成済みの物を見てもらう
 - lombokの@Getterの説明
