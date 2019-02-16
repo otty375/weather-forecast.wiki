@@ -1,6 +1,6 @@
 # Spring & Spring Boot ハンズオン 演習ページ
 
-## 演習0 spring initializrで最小限のプロジェクトを始めよう
+## 演習0 SPRING INITIALIZRで最小限のプロジェクトを始めよう
 ### 演習0-1 プロジェクトのダウンロードとインポートをしよう
 以下のURLにアクセスしてください。
 
@@ -44,7 +44,7 @@ IntelliJ IDEAでのインポート方法：
 
 # TODO windows
 
-## 演習1 weather-forecastプロジェクトを実装していこう
+## 演習1 weather-forecastプロジェクトに必要な設定を追加しよう
 
 ### 演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう
 weather-forecast-handsonフォルダ配下のファイルを編集していきます。
@@ -68,15 +68,15 @@ Webアプリケーションを作るために必要なStarterをspring-boot-star
 
 # TODO設定方法かく
 
-### 演習1-2 他のMavenの設定を確認しよう
+### 演習1-2 他のMavenの設定を確認しよう（編集不要）
 `<dependencies> ~ </dependencies>`の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
 
 `spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
 
 `lombok`はSpringとは関係のないライブラリで、getterメソッドやsetterメソッドなどを書く手間を省略するために設定してあります。
 
-## 演習3 リソースを確認しよう
-### 演習3-1 天気予報リソースクラスを確認しよう
+## 演習3 使用するリソースを確認しよう
+### 演習3-1 天気予報リソースクラスを確認しよう（編集不要）
 以下のファイルを開いて下さい。
 
 src/main/java/com/example/weatherforecast/resource/WeatherForecast.java
@@ -85,7 +85,7 @@ src/main/java/com/example/weatherforecast/resource/WeatherForecast.java
 詳細な仕様を知りたい場合は以下のサイトを参照して下さい。
 http://weather.livedoor.com/weather_hacks/webservice
 
-### 演習3-2 lombokのアノテーションを確認しよう
+### 演習3-2 lombokのアノテーションを確認しよう（編集不要）
 クラスにlombokライブラリの@Getterアノテーションがついていることを確認して下さい。
 
 このアノテーションをつけるとフィールドのgetterメソッドを自動で生成してくれます。
@@ -99,19 +99,19 @@ http://weather.livedoor.com/weather_hacks/webservice
 ## 演習5 サービス層のConfigファイルを作成しよう
 ### 演習5-1 Configファイルの設定をしよう
 ### 演習5-2 RestTemplateをBean定義しよう
- -　詳細はあとで
+ -　RestTemplateの詳細はあとで
 
 ## 演習6 サービス層を作成してインジェクションしよう
 ### 演習6-1 サービスの設定をしよう
-### 演習6-2 RestTemplateを確認しよう
+### 演習6-2 RestTemplateを確認しよう（編集不要）
 ### 演習6-3 RestTemplateをインジェクションしよう
 ### 演習6-3 コントローラ層にサービス層をインジェクションしよう
 
 ## 演習7 コントローラ層からビュー層への受け渡しを確認しよう
-### 演習7-1 コントローラ層でModelに情報を詰めていることを確認しよう
-### 演習7-2 コントローラ層でビュー名を返していることを確認しよう
-### 演習7-3 ビュー名に対応したHTMLファイルを確認しよう
-### 演習7-4 Thymeleafの確認をしよう
+### 演習7-1 コントローラ層でModelに情報を詰めていることを確認しよう（編集不要）
+### 演習7-2 コントローラ層でビュー名を返していることを確認しよう（編集不要）
+### 演習7-3 ビュー名に対応したHTMLファイルを確認しよう（編集不要）
+### 演習7-4 Thymeleafの確認をしよう（編集不要）
 
 ## 演習8 アプリケーションを実行してみよう
 ### 演習8-1 エントリーポイントにSpringBootの設定をしよう
@@ -122,7 +122,7 @@ http://weather.livedoor.com/weather_hacks/webservice
 ### 演習8-3 アプリケーションの起動ログを見てみよう
 
 ## 演習9 例外ハンドリングを確認しよう
-### 演習9-1 例外をスローしている処理を確認しよう
+### 演習9-1 例外をスローしている処理を確認しよう（編集不要）
 ### 演習9-2 コントローラ層で例外をハンドリングしてみよう
 ### 演習9-3 例外が起きたときのビューを確認しよう
 ### 演習9-4 アプリケーションを起動して例外が起きた時の動作を確認しよう
