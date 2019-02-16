@@ -46,7 +46,7 @@ IntelliJ IDEAでのインポート方法：
 
 ## 演習1 weather-forecastプロジェクトを実装していこう
 
-### 演習1-1 Mavenの設定を追加しよう
+### 演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう
 weather-forecast-handsonフォルダ配下のファイルを編集していきます。
 
 IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
@@ -68,34 +68,61 @@ Webアプリケーションを作るために必要なStarterをspring-boot-star
 
 # TODO設定方法かく
 
-### 演習1-2 Mavenの設定を確認しよう
+### 演習1-2 他のMavenの設定を確認しよう
 `<dependencies> ~ </dependencies>`の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
 
 `spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
 
 `lombok`はSpringとは関係のないライブラリで、getterメソッドやsetterメソッドなどを書く手間を省略するために設定してあります。
 
-## 演習3 リソースの作成
-- 作成済みの物を見てもらう
-- lombokの@Getterの説明
-## 演習4 コントローラ層の作成
-- （穴埋め）@Controller の説明
-- （穴埋め）@RequestMapping の説明
-- （穴埋め）@RequestParam の説明
-## 演習5サービス層のconfiguration作成
-- （穴埋め）RestTemplateのbean化
-## 演習6 サービス層の作成
-- （穴埋め）@Component の説明
-- RestTemplateの説明
-- （穴埋め）RestTemplateをDIさせる
-- （穴埋め）コントローラ層にサービス層のinterfaceをDIさせる
-## 演習7 ビュー層の説明
-- Thymeleafの簡単な説明
-- コントローラ層でreturnしてるビューとhtmlファイルとを照らし合わせて説明
-## 演習8 アプリケーションの実行
-- （穴埋め）@SpringBootApplication の説明
+## 演習3 リソースを確認しよう
+### 演習3-1 天気予報リソースクラスを確認しよう
+以下のファイルを開いて下さい。
+
+src/main/java/com/example/weatherforecast/resource/WeatherForecast.java
+
+このクラスは外部の天気予報APIのレスポンスリソースです。
+詳細な仕様を知りたい場合は以下のサイトを参照して下さい。
+http://weather.livedoor.com/weather_hacks/webservice
+
+### 演習3-2 lombokのアノテーションを確認しよう
+クラスにlombokライブラリの@Getterアノテーションがついていることを確認して下さい。
+
+このアノテーションをつけるとフィールドのgetterメソッドを自動で生成してくれます。
+今回のようにフィールドが多い場合などにはかなりコード量を削減できます。
+
+## 演習4 コントローラ層を作成しよう
+### 演習4-1 コントローラの設定をしよう
+### 演習4-2 リクエストマッピングの設定をしよう
+### 演習4-3 リクエストパラメータの設定をしよう
+
+## 演習5 サービス層のConfigファイルを作成しよう
+### 演習5-1 Configファイルの設定をしよう
+### 演習5-2 RestTemplateをBean定義しよう
+ -　詳細はあとで
+
+## 演習6 サービス層を作成してインジェクションしよう
+### 演習6-1 サービスの設定をしよう
+### 演習6-2 RestTemplateを確認しよう
+### 演習6-3 RestTemplateをインジェクションしよう
+### 演習6-3 コントローラ層にサービス層をインジェクションしよう
+
+## 演習7 コントローラ層からビュー層への受け渡しを確認しよう
+### 演習7-1 コントローラ層でModelに情報を詰めていることを確認しよう
+### 演習7-2 コントローラ層でビュー名を返していることを確認しよう
+### 演習7-3 ビュー名に対応したHTMLファイルを確認しよう
+### 演習7-4 Thymeleafの確認をしよう
+
+## 演習8 アプリケーションを実行してみよう
+### 演習8-1 エントリーポイントにSpringBootの設定をしよう
+### 演習8-2 アプリケーションを実行しよう
 - ./mvnw spring-boot:run
   - やっていることは、mvnw package & java -jar hogehoge.jar
-- 起動ログなど説明できたらする
-## 演習8 例外ハンドリング
-- （穴埋め）コントローラ層の@ExceptionHandlerの説明
+### 演習8-2 アプリケーションを画面で確認しよう
+### 演習8-3 アプリケーションの起動ログを見てみよう
+
+## 演習9 例外ハンドリングを確認しよう
+### 演習9-1 例外をスローしている処理を確認しよう
+### 演習9-2 コントローラ層で例外をハンドリングしてみよう
+### 演習9-3 例外が起きたときのビューを確認しよう
+### 演習9-4 アプリケーションを起動して例外が起きた時の動作を確認しよう
