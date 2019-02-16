@@ -93,8 +93,37 @@ http://weather.livedoor.com/weather_hacks/webservice
 
 ## 演習4 コントローラ層を作成しよう
 ### 演習4-1 コントローラの設定をしよう
+以下のファイルを開いて下さい。
+
+src/main/java/com/example/weatherforecast/controller/WeatherController.java
+
+このクラスが今回のアプリケーションのコントローラクラスになります。
+
+SpringにBean定義してほしいクラスだとわかるように`@Controller`アノテーションを付与して下さい。
+
 ### 演習4-2 リクエストマッピングの設定をしよう
+
+getWeatherメソッドを確認して下さい。
+
+`/weather`というURLで`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにするため、
+getWeatherメソッドに`@RequestMapping(value = "/weather", method = GET)`アノテーションをつけて下さい。
+
 ### 演習4-3 リクエストパラメータの設定をしよう
+
+今回のアプリケーションではリクエストパラメータとして`city={都道府県をローマ字で指定}`を設定します。
+getWeatherメソッドの第二引数の`String city`の前に`@RequestParam("city")`を設定して下さい。
+
+この場合、cityパラメータがない時の設定がされていません。
+`/weather`というエンドポイントでアクセスされた時にエラーになります。
+# TODO　確認する
+
+cityパラメータが省略された時は東京の天気を取得することにしたいので、`@RequestParam`の中身を以下のように設定して下さい。
+`@RequestParam(name = "city", defaultValue = "tokyo")`
+
+### 演習4-4 
+```
+ここに現時点のコントローラクラスの姿をかく
+```
 
 ## 演習5 サービス層のConfigファイルを作成しよう
 ### 演習5-1 Configファイルの設定をしよう
