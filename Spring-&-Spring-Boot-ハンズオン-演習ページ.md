@@ -1,13 +1,50 @@
 # Spring & Spring Boot ハンズオン 演習ページ
 
-## 演習1 spring initializerで最小限のプロジェクトを始めるときの説明（画面見せながら説明する）
-- 内容物の説明
+## 演習0 spring initializrで最小限のプロジェクトを始めよう
+### 演習0-1 プロジェクトのダウンロードとインポートをしよう
+以下のURLにアクセスしてください。
+
+https://start.spring.io/
+
+デフォルトの設定のまま`Generate Project`を押してください。demo.zipというファイルがダウンロードされます。
+
+demo.zipを任意の場所で解凍して下さい。demoフォルダが生成されます。
+
+IntelliJ IDEAでdemoフォルダをインポートして下さい。
+
+IntelliJ IDEAでのインポート方法：
+
+`File -> New -> Project from Existing Sources...` でdemoフォルダを選択して `Open`
+
+キャプチャはる
+
+### 演習0-2 プロジェクトの内容物を確認しよう
 - mvnw
-## 演習2 ここからは実装済みのプロジェクトを穴埋め形式で実装してもらう
+  - Maven Wrapper
+  - そもそもMavenとは
+    - Javaのプロジェクト管理ツール。テストやコンパイルやjarの生成など行ってくれる
+  - 端末にMavenをインストールしなくても実行できる
+- pom.xml
+  - Mavenの設定ファイル
+  - dependencies：依存パッケージを設定するところ
+    - spring-boot-starter
+      - Spring Bootを使うためのstarter
+    - spring-boot-starter-test
+      - Spring Boot Testを使うためのstarter
+  - build：ビルドの設定をするところ
+    - spring-boot-maven-plugin
+      - 実行可能クラスの目印になるpublic static void main()メソッドを探す
+      - クラスパスにある全てのjarたちを一つのjarにまとめてビルドする
+- src/main/java/com/example/demo/DemoApplication.java
+  - アプリケーションのエントリーポイント
+  - @SpringBootApplicationアノテーションの中身を見てみよう
+    - Mac: commandを押しながらクリック
+
+## 演習1 ここからは実装済みのプロジェクトを穴埋め形式で実装してもらう
 - IDEでMavenプロジェクトとして開く
 - mavenビルドの準備
   - IntelliJの自動読み込みをONにpomの変更を自動で読み込むようにすると便利
-- pom.xmlのdependencies, buildなどの説明
+
 - （穴埋め）spring-boot-starter-webを追加してもらう
 - lombok, thymeleafは既に書いてあって説明だけする
   - maven以外にもgradleでやる方法があるということも触れる
