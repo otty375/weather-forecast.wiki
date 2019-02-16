@@ -16,7 +16,8 @@ IntelliJ IDEAでのインポート方法：
 
 `File -> New -> Project from Existing Sources...` でdemoフォルダを選択して `Open`
 
-#　TODOキャプチャはる
+
+# TODOキャプチャはる
 
 ### 演習0-2 プロジェクトの内容物を確認しよう
 - mvnw
@@ -40,7 +41,8 @@ IntelliJ IDEAでのインポート方法：
   - アプリケーションのエントリーポイント
   - @SpringBootApplicationアノテーションの中身を見てみよう
     - Mac: commandを押しながらクリック
-#　TODO windows
+
+# TODO windows
 
 ## 演習1 weather-forecastプロジェクトを実装していこう
 
@@ -53,7 +55,7 @@ weather-forecast-handson/pom.xmlを開いて下さい。
 
 Webアプリケーションを作るために必要なStarterをspring-boot-starter-webを追加します。
 
-<dependencies> ~ </dependencies>の間に以下の設定をコピペして下さい。
+`<dependencies> ~ </dependencies>`の間に以下の設定をコピペして下さい。
 
 ```
 <dependency>
@@ -63,7 +65,8 @@ Webアプリケーションを作るために必要なStarterをspring-boot-star
 ```
 
 (Tips)pom.xmlの自動インポート設定をONにするとpom.xmlを修正するだけで自動でパッケージをインストールしてくれます。
-#　TODO 設定方法かく
+
+# TODO設定方法かく
 
 ### 演習1-2 Mavenの設定を確認しよう
 <dependencies> ~ </dependencies>の間に`spring-boot-starter-thymeleaf`と`lombok`が設定済みであることを確認して下さい。
