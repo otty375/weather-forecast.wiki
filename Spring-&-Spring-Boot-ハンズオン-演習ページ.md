@@ -26,15 +26,16 @@ IntelliJ IDEAでのインポート方法：
   - Maven Wrapper
   - そもそもMavenとは
     - Javaのプロジェクト管理ツール。テストやコンパイルやjarの生成など行ってくれる
-  - 端末にMavenをインストールしなくても実行できる
+  - 端末にMavenがインストールされていなくてもMavenコマンドが実行できる
   - (Tips)Maven以外にもgradleというツールがあります
 - pom.xml
   - Mavenの設定ファイル
+  - parent：
   - dependencies：依存パッケージを設定するところ
     - spring-boot-starter
       - Spring Bootを使うためのstarter
     - spring-boot-starter-test
-      - Spring Boot Testを使うためのstarter
+      - Spring Boot Testを使うためのstarter（今回はテストは対象外です）
   - build：ビルドの設定をするところ
     - spring-boot-maven-plugin
       - 実行可能クラスの目印になるpublic static void main()メソッドを探す
@@ -107,7 +108,7 @@ SpringにBean定義してほしいクラスだとわかるように`@Controller`
 
 getWeatherメソッドを確認して下さい。
 
-`/weather`というURLで`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにするため、
+`/weather`というURLに`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにするため、
 getWeatherメソッドに`@RequestMapping(value = "/weather", method = GET)`アノテーションをつけて下さい。
 
 ### 演習4-3 リクエストパラメータの設定をしよう
@@ -127,15 +128,16 @@ cityパラメータが省略された時は東京の天気を取得すること�
 ここに現時点のコントローラクラスの姿をかく
 ```
 
-## 演習5 サービス層のConfigurationファイルを作成しよう
-### 演習5-1 Configurationファイルの設定をしよう
+## 演習5 サービス層のJava Configファイルを作成しよう
+### 演習5-1 Java Configファイルの設定をしよう
 以下のファイルを開いて下さい。
 
 src/main/java/com/example/weatherforecast/service/ServiceConfiguration.java
 
-このファイルはサービス層で使うクラスのBean定義をするクラスです。
+サービス層で使うクラスをJava ConfigベースでBean定義を行います。
+このファイルはそのConfigファイルとして使用します。
 
-SpringがConfigurationファイルだと気づけるように`@Configuration`アノテーションを付けて下さい。
+SpringがConfigファイルだと気づけるように`@Configuration`アノテーションを付けて下さい。
 
 ### 演習5-2 RestTemplateをBean定義しよう
 
@@ -143,8 +145,11 @@ SpringがConfigurationファイルだと気づけるように`@Configuration`ア
 
 restTemplateメソッドを確認してください。
 
-Bean登録したいRestTemplateをnewして返しています。
+Bean登録したいRestTemplateというクラスをnewして返しています。
 
+SpringにBean定義してほしいものだとわかるようにrestTemplateメソッドに`@Bean`アノテーションを付けてください。
+
+参考：
 RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラスです。
 
 今回は外部の天気予報APIを呼び出すために使用します。
@@ -153,12 +158,19 @@ RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラ�
 
 例えばタイムアウト時間を独自に設定したいときなどです。
 
-SpringにBean定義してほしいものだとわかるようにrestTemplateメソッドに`@Bean`アノテーションを付けてください。
-
 
 ## 演習6 サービス層を作成してインジェクションしよう
 ### 演習6-1 サービスの設定をしよう
+以下のファイルを開いてください。
+
+このクラスが今回のアプリケーションのサービスクラスになります。
+
+SpringにBean定義してほしいクラスだとわかるように`@Service`アノテーションを付与して下さい。
+
 ### 演習6-2 RestTemplateを確認しよう（編集不要）
+
+xxメソッドの処理を確認してください。
+
 ### 演習6-3 RestTemplateをインジェクションしよう
 ### 演習6-3 コントローラ層にサービス層をインジェクションしよう
 
