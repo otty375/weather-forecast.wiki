@@ -223,9 +223,102 @@ private final WeatherService weatherService;
 
 ## 演習8 コントローラ層からビュー層への受け渡しを確認しよう
 ### 演習8-1 コントローラ層でModelに情報を詰めていることを確認しよう（編集不要）
+
+引き続きコントローラクラスを見てください。
+サービスクラスを呼び出した後に以下の処理があることを確認してください。
+
+```
+        model.addAttribute("title", weatherForecast.getTitle());
+        model.addAttribute("forecasts", weatherForecast.getForecasts());
+```
+
+Modelとはこの後出てくるビューテンプレートにデータを受け渡すために使用されるものです。
+
+addAttributeメソッドの第一引数が渡したいデータの名前, 第二引数が渡したいデータになります。
+
+"title"に設定しているweatherForecast.getTitle()は文字列です。
+
+"forecasts"に設定しているweatherForecast.getForecasts()はForecastオブジェクトのListです。
+
+このように単純な文字列だけでなくオブジェクトを渡すことができます。
+
+この後ビューを確認するときにも"title"と"forecasts"というデータ名が出てきます。
+
+
 ### 演習8-2 コントローラ層でビュー名を返していることを確認しよう（編集不要）
+
+引き続きコントローラクラスを見てください。
+
+modelへのデータのセット処理を呼び出した後に以下の処理があることを確認してください。
+
+```
+        return "weather";
+```
+
+ここでリターンしている文字列はビュー名です。
+
+このままではこのビューの配置場所はわかりませんが、
+ViewResolverによってビューの完全パスが解決されて場所を特定することができます。
+今回の場合はデフォルトで
+src/main/resources/templatesフォルダ配下にあるhtmlファイルのうち名前が一致するものが該当します。
+
 ### 演習8-3 ビュー名に対応したHTMLファイルを確認しよう（編集不要）
+
+以下のファイルを見てください。
+src/main/resources/templates/weather.html
+
+
+
 ### 演習8-4 Thymeleafの確認をしよう（編集不要）
+
+以下のh1タグを見てください。
+```
+<h1 th:text="${title}"></h1>
+```
+
+`th:text="${title}"`は今回使用しているThymeleafの記法です。
+
+`${title}`の部分は先ほどmodelで設定したデータの名前と対応しています。
+```
+        model.addAttribute("title", weatherForecast.getTitle());
+```
+
+実際に生成されるhtmlは以下のようになります。
+
+```
+<h1>東京都 東京 の天気</h1>
+```
+
+以下のtableタグ内の一部を見てください。
+```
+    <tr th:each="forecast : ${forecasts}" th:object="${forecast}">
+        <td th:text="*{date}"></td>
+        <td th:text="*{telop}"></td>
+        <td><img th:src="*{image.url}"></td>
+    </tr>
+```
+
+`th:each="forecast : ${forecasts}" th:object="${forecast}`は今回使用しているThymeleafの記法です。
+
+`${forecasts}`の部分は先ほどmodelで設定したデータの名前と対応しています。
+```
+        model.addAttribute("forecasts", weatherForecast.getForecasts());
+```
+
+`th:each="forecast : ${forecasts}"`の部分でコントローラから渡ってきたForecastオブジェクトの配列のループ処理を行っています。
+
+それに続く`th:object="${forecast}`の記載は、ループ処理で取り出したtdタグでdateやtelopなどを取り出すときの記述量を省略するための記載です。
+
+```
+        <td th:text="*{date}"></td>
+        <td th:text="*{telop}"></td>
+        <td><img th:src="*{image.url}"></td>
+```
+
+参考：Thymeleafについて詳しく知りたい場合は公式ページをご覧ください。
+https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
+
+
 
 ## 演習9 アプリケーションを実行してみよう
 ### 演習9-1 エントリーポイントにSpringBootの設定をしよう
