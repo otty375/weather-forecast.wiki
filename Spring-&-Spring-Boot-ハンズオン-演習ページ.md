@@ -321,14 +321,44 @@ https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 ## 演習9 例外ハンドリングを設定
 ### 演習9-1 例外をスローしている処理を確認しよう（編集不要）
 
+ここまでの演習で正常処理の実装が完了しました。
+
+ここからは異常系として、cityパラメータに適当な文字列を入力された時に何かしらのエラーを返す処理を実装します。
+
+以下のファイルをみてください。
+src/main/java/com/example/weatherforecast/resource/CityEnum.java
+
+このEnumでは都道府県の県庁所在地のID番号を紐付けています。
+
+getCityメソッドをみてください。
+
+引数で渡された地域が存在しない場合はCityNotFoundExceptionという例外をスローしていることを確認してください。
 
 
 ### 演習9-2 コントローラ層で例外をハンドリングしてみよう
-### 演習9-3 例外が起きたときのビューを確認しよう
-### 演習9-4 アプリケーションを起動して例外が起きた時の動作を確認しよう
 
-先ほどの演習で
+CityEnumでスローされた例外をコントローラクラスでハンドリングする設定を追加します。
 
+以下のファイルをみてください。
+src/main/java/com/example/weatherforecast/controller/WeatherController.java
+
+handleErrorメソッドはerrorというビュー名を返すだけのメソッドです。
+
+errorページではビューに値を埋め込んでいないため、Modelに値をセットする処理はありません。
+
+このメソッドでCityNotFoundExceptionをハンドリングするため、メソッドに以下のアノテーションを付けてください。
+```
+@ExceptionHandler({CityNotFoundException.class})
+```
+
+### 演習9-3 例外が起きたときのビューを確認しよう（編集不要）
+
+CityNotFoundExceptionが起きた時のビューを確認しましょう。
+
+以下のファイルをみてください。
+src/main/resources/templates/error.html
+
+このhtmlファイルでは値の埋め込みは行わないため、単純なhtmlファイルとなっています。
 
 
 ## 演習10 アプリケーションを実行してみよう
@@ -397,14 +427,36 @@ http://localhost:8080/weather
 
 以下のような画面が表示されればOKです！
 
-東京以外の都道府県を確認したい場合は、以下のようにcityパラメータに指定してください。
+# TODO チャプチャ
+
+### 演習10-3 リクエストパラメータを設定した時の動作を確認しよう
+
+リクエストパラメータで地域を選択できるように実装しました。
+
+以下のようにcityパラメータに適当な都道府県名を指定してアクセスしてください。
 ```
 http://localhost:8080/weather?city=kanagawa
 ```
 
-参考：アプリケーションの起動ログを見てみよう
+指定した都道府県の画面が表示されればOKです！
 
-アプリケーションのログをみてみると、組み込みTomcatやWebApplicationContextが
+### 演習10-3 エラーが起きた時の動作を確認しよう
+
+リクエストパラメータで都道府県以外の文字列が指定された時はエラーページに遷移するように実装しました。
+
+以下のようにcityパラメータに適当な文字列を指定してアクセスしてください。
+```
+http://localhost:8080/weather?city=hoge
+```
+
+`対応していない地域が指定されました。`という画面が表示されればOKです！
+
+
+### 演習10-4 アプリケーションの起動ログを見てみよう
+
+ここでブラウザではなくアプリケーションのログをみてみましょう。
+
+アプリケーションのログをみてみると、組み込みTomcatやWebApplicationContextが初期化されていることがわかります。
 
 ```
   .   ____          _            __ _ _
@@ -428,6 +480,7 @@ http://localhost:8080/weather?city=kanagawa
 2019-02-18 21:59:13.301  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : Started WeatherForecastApplication in 3.923 seconds (JVM running for 4.544)
 ```
 
+
 またブラウザからアクセスした時にはSpring MVCのDispatcherServletが初期化される様子がわかります。
 
 ```
@@ -444,3 +497,5 @@ IntelliJで終了する場合は、起動ログの左のメニューの赤い四
 
 ターミナル等から終了する場合は`control + c`です。
 
+
+以上で演習は終了です。
