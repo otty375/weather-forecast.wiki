@@ -45,7 +45,15 @@ IntelliJ IDEAでのインポート方法：
 
 # TODO windows
 
-## 演習1 weather-forecastプロジェクトをに必要な設定を追加しよう
+## 演習1 weather-forecastアプリケーションの実装を始めよう
+
+ここからはweather-forecastアプリケーションの実装を始めます。
+
+今回のアプリケーションのシーケンス図は以下の通りです。
+
+<img width="500" alt="default" src="https://user-images.githubusercontent.com/29173876/52957235-9062fb00-33d4-11e9-8be4-f62713df7fab.png">
+
+この流れを頭に入れつつ、Springアプリケーションの実装を始めていきましょう！
 
 ### 演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう
 weather-forecast-handsonフォルダ配下のファイルを編集していきます。
