@@ -322,11 +322,105 @@ https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 
 ## 演習9 アプリケーションを実行してみよう
 ### 演習9-1 エントリーポイントにSpringBootの設定をしよう
-### 演習9-2 アプリケーションを実行しよう
-- ./mvnw spring-boot:run
-  - やっていることは、mvnw package & java -jar hogehoge.jar
+
+以下のファイルを見てください。
+src/main/java/com/example/weatherforecast/WeatherForecastApplication.java
+
+ここにあるmainメソッドがエントリーポイントです。
+
+クラスに@SpringBootApplicationを付けましょう。
+
+### 演習9-2 アプリケーションを起動しよう
+
+ここまで来たら全てのコンパイルエラーが解消されてアプリケーションが実行できる状態です。
+
+アプリケーションを起動してみましょう。
+
+IntelliJから起動する場合は
+メニューのRun - Run WeatherForecastApplicationを選択するか、
+WeatherForecastApplicationクラスの左にある緑色の三角マークをクリックしてください。
+
+ターミナル等から起動する場合は、weather-forecast-answerフォルダに移動して以下のコマンドを実行してください。
+```
+./mvnw spring-boot:run
+```
+
+以下のようなINFOログが出ることを確認してください。
+```
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (v2.1.2.RELEASE)
+
+2019-02-18 21:54:05.343  INFO 896 --- [           main] c.e.w.WeatherForecastApplication         : Starting WeatherForecastApplication on 
+// 省略
+2019-02-18 21:54:08.286  INFO 896 --- [           main] c.e.w.WeatherForecastApplication         : Started WeatherForecastApplication in 3.861 seconds (JVM running for 20.926)
+
+```
+
+
+参考：
+`./mvnw spring-boot:run`コマンドは以下の2つのコマンドと同等です。
+```
+./mvnw package
+java -jar target/weather-forecast-0.0.1-SNAPSHOT.jar
+```
+
+`./mvnw package`はMavenコマンドの一つでプロジェクトのビルドを行いjarファイルを生成してくれます。
+
+ビルド生成物はtargetフォルダに生成されます。
+
+`java -jar target/weather-forecast-0.0.1-SNAPSHOT.jar`でjarファイルを起動しています。
+
+
 ### 演習9-2 アプリケーションを画面で確認しよう
-### 演習9-3 アプリケーションの起動ログを見てみよう
+
+アプリケーションの起動に成功したら、ブラウザから以下のURLにアクセスしてください。
+
+```
+http://localhost:8080/weather
+```
+
+以下のような画面が表示されればOKです！
+
+東京以外の都道府県を確認したい場合は、以下のようにcityパラメータに指定してください。
+```
+http://localhost:8080/weather?city=kanagawa
+```
+
+参考：アプリケーションの起動ログを見てみよう
+
+アプリケーションの起動ログをみてみると
+
+```
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (v2.1.2.RELEASE)
+
+2019-02-18 21:59:10.044  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : Starting WeatherForecastApplication v0.0.1-SNAPSHOT on xxx.local with PID 931 (/Users/xxx/project/workspace/weather-forecast/weather-forecast-answer/target/weather-forecast-0.0.1-SNAPSHOT.jar started by xxx in /Users/xxx/project/workspace/weather-forecast/weather-forecast-answer)
+2019-02-18 21:59:10.049  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : No active profile set, falling back to default profiles: default
+2019-02-18 21:59:12.047  INFO 931 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2019-02-18 21:59:12.124  INFO 931 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2019-02-18 21:59:12.124  INFO 931 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.14]
+2019-02-18 21:59:12.143  INFO 931 --- [           main] o.a.catalina.core.AprLifecycleListener   : The APR based Apache Tomcat Native library which allows optimal performance in production environments was not found on the java.library.path: [/Users/xxx/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+2019-02-18 21:59:12.345  INFO 931 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2019-02-18 21:59:12.346  INFO 931 --- [           main] o.s.web.context.ContextLoader            : Root WebApplicationContext: initialization completed in 2195 ms
+2019-02-18 21:59:12.760  INFO 931 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2019-02-18 21:59:13.296  INFO 931 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2019-02-18 21:59:13.301  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : Started WeatherForecastApplication in 3.923 seconds (JVM running for 4.544)
+2019-02-18 22:03:28.619  INFO 931 --- [nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2019-02-18 22:03:28.619  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2019-02-18 22:03:28.629  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 10 ms
+```
+
+
 
 ## 演習10 例外ハンドリングを確認しよう
 ### 演習10-1 例外をスローしている処理を確認しよう（編集不要）
