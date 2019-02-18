@@ -45,7 +45,7 @@ IntelliJ IDEAでのインポート方法：
 
 # TODO windows
 
-## 演習1 weather-forecastプロジェクトに必要な設定を追加しよう
+## 演習1 weather-forecastプロジェクトをに必要な設定を追加しよう
 
 ### 演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう
 weather-forecast-handsonフォルダ配下のファイルを編集していきます。
