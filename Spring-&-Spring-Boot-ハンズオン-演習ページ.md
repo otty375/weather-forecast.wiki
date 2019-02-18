@@ -318,10 +318,21 @@ src/main/resources/templates/weather.html
 参考：Thymeleafについて詳しく知りたい場合は公式ページをご覧ください。
 https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 
+## 演習9 例外ハンドリングを設定
+### 演習9-1 例外をスローしている処理を確認しよう（編集不要）
 
 
-## 演習9 アプリケーションを実行してみよう
-### 演習9-1 エントリーポイントにSpringBootの設定をしよう
+
+### 演習9-2 コントローラ層で例外をハンドリングしてみよう
+### 演習9-3 例外が起きたときのビューを確認しよう
+### 演習9-4 アプリケーションを起動して例外が起きた時の動作を確認しよう
+
+先ほどの演習で
+
+
+
+## 演習10 アプリケーションを実行してみよう
+### 演習10-1 エントリーポイントにSpringBootの設定をしよう
 
 以下のファイルを見てください。
 src/main/java/com/example/weatherforecast/WeatherForecastApplication.java
@@ -330,7 +341,7 @@ src/main/java/com/example/weatherforecast/WeatherForecastApplication.java
 
 クラスに@SpringBootApplicationを付けましょう。
 
-### 演習9-2 アプリケーションを起動しよう
+### 演習10-2 アプリケーションを起動しよう
 
 ここまで来たら全てのコンパイルエラーが解消されてアプリケーションが実行できる状態です。
 
@@ -376,7 +387,7 @@ java -jar target/weather-forecast-0.0.1-SNAPSHOT.jar
 `java -jar target/weather-forecast-0.0.1-SNAPSHOT.jar`でjarファイルを起動しています。
 
 
-### 演習9-2 アプリケーションを画面で確認しよう
+### 演習10-2 アプリケーションを画面で確認しよう
 
 アプリケーションの起動に成功したら、ブラウザから以下のURLにアクセスしてください。
 
@@ -393,7 +404,7 @@ http://localhost:8080/weather?city=kanagawa
 
 参考：アプリケーションの起動ログを見てみよう
 
-アプリケーションの起動ログをみてみると
+アプリケーションのログをみてみると、組み込みTomcatやWebApplicationContextが
 
 ```
   .   ____          _            __ _ _
@@ -415,15 +426,21 @@ http://localhost:8080/weather?city=kanagawa
 2019-02-18 21:59:12.760  INFO 931 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
 2019-02-18 21:59:13.296  INFO 931 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
 2019-02-18 21:59:13.301  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : Started WeatherForecastApplication in 3.923 seconds (JVM running for 4.544)
+```
+
+またブラウザからアクセスした時にはSpring MVCのDispatcherServletが初期化される様子がわかります。
+
+```
 2019-02-18 22:03:28.619  INFO 931 --- [nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
 2019-02-18 22:03:28.619  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2019-02-18 22:03:28.629  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 10 ms
 ```
 
+### 演習10-3 アプリケーションを終了しよう
 
+動作確認が終わったらアプリケーションを終了させておきましょう。
 
-## 演習10 例外ハンドリングを確認しよう
-### 演習10-1 例外をスローしている処理を確認しよう（編集不要）
-### 演習10-2 コントローラ層で例外をハンドリングしてみよう
-### 演習10-3 例外が起きたときのビューを確認しよう
-### 演習10-4 アプリケーションを起動して例外が起きた時の動作を確認しよう
+IntelliJで終了する場合は、起動ログの左のメニューの赤い四角をクリックします。
+
+ターミナル等から終了する場合は`control + c`です。
+
