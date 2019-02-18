@@ -51,7 +51,7 @@ IntelliJ IDEAでのインポート方法：
 
 今回のアプリケーションのシーケンス図は以下の通りです。
 
-<img width="500" alt="default" src="https://user-images.githubusercontent.com/29173876/52957235-9062fb00-33d4-11e9-8be4-f62713df7fab.png">
+<img width="1000" alt="default" src="https://user-images.githubusercontent.com/29173876/52957235-9062fb00-33d4-11e9-8be4-f62713df7fab.png">
 
 この流れを頭に入れつつ、Springアプリケーションの実装を始めていきましょう！
 
