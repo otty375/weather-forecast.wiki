@@ -368,7 +368,7 @@ return "weather";
 中身はhtmlファイルですが、Thymeleafの記法が含まれていますので次に説明します。
 
 ***
-### 演習7-4 Thymeleafの確認をしよう（編集不要）
+### 演習7-4 Thymeleafで値の表示の確認をしよう（編集不要）
 
 Thymeleafで文字列を表示している部分の説明をします。
 
@@ -391,6 +391,9 @@ model.addAttribute("title", weatherForecast.getTitle());
 ```
 <h1>東京都 東京 の天気</h1>
 ```
+
+***
+### 演習7-5 Thymeleafでオブジェクトの表示の確認をしよう（編集不要）
 
 次にオブジェクトを処理して表示している部分の説明をします。
 
