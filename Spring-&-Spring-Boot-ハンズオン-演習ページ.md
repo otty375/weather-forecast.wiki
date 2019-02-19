@@ -1,23 +1,23 @@
 # Spring & Spring Boot ハンズオン 演習ページ
 
 ## 演習0 SPRING INITIALIZRで最小限のプロジェクトを始めよう
+
 ### 演習0-1 プロジェクトのダウンロードとインポートをしよう
-以下のURLにアクセスしてください。
+以下のURLからSpringBootプロジェクトをダウンロードできます。
 
 https://start.spring.io/
 
-デフォルトの設定のまま`Generate Project`を押してください。demo.zipというファイルがダウンロードされます。
+デフォルトの設定のまま`Generate Project`を押してダウンロードしましょう。`demo.zip`というファイルがダウンロードされます。
 
-demo.zipを任意の場所で解凍して下さい。demoフォルダが生成されます。
+`demo.zip`を任意の場所で解凍して下さい。`demo`フォルダが生成されます。
 
-IntelliJ IDEAでdemoフォルダをインポートして下さい。
+IntelliJ IDEAで`demo`フォルダをMavenプロジェクトとしてインポートして下さい。
 
 IntelliJ IDEAでのインポート方法：
 
 `File -> New -> Project from Existing Sources...` でdemoフォルダを選択して `Open`
 
-
-# TODOキャプチャはる
+# TODOキャプチャ
 
 ### 演習0-2 プロジェクトの内容物を確認しよう
 - mvnw
@@ -25,15 +25,17 @@ IntelliJ IDEAでのインポート方法：
   - そもそもMavenとは
     - Javaのプロジェクト管理ツール。テストやコンパイルやjarの生成など行ってくれる
   - 端末にMavenがインストールされていなくてもMavenコマンドが実行できる
-  - (Tips)Maven以外にもgradleというツールがあります
+  - (Tips) Maven以外にgradleというツールを使用することもある
 - pom.xml
   - Mavenの設定ファイル
-  - parent：
+  - parent： このプロジェクトの親プロジェクトを設定するところ
+    - spring-boot-starter-parent
+      - Spring Bootが用意してくれているstarter
   - dependencies：依存パッケージを設定するところ
     - spring-boot-starter
       - Spring Bootを使うためのstarter
     - spring-boot-starter-test
-      - Spring Boot Testを使うためのstarter（今回はテストは対象外です）
+      - Spring Boot Testを使うためのstarter（今回はテストはハンズオン対象外です）
   - build：ビルドの設定をするところ
     - spring-boot-maven-plugin
       - 実行可能クラスの目印になるpublic static void main()メソッドを探す
@@ -41,9 +43,11 @@ IntelliJ IDEAでのインポート方法：
 - src/main/java/com/example/demo/DemoApplication.java
   - アプリケーションのエントリーポイント
   - @SpringBootApplicationアノテーションの中身を見てみよう
-    - Mac: commandを押しながらクリック
-
-# TODO windows
+    - `右クリック - Go To - Declaration`
+    - Macはcommandを押しながらクリックでも飛べます
+    - @EnableAutoConfiguration
+    - @SpringBootConfiguration
+    - @ComponentScan
 
 ## 演習1 weather-forecastアプリケーションの実装を始めよう
 
