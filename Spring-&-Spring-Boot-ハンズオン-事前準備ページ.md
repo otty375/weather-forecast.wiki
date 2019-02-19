@@ -52,7 +52,7 @@ IntelliJから起動する場合：
 
 `weather-forecast-answer/src/main/java/com/example/weatherforecast/WeatherForecastApplication.java`
 
-IntelliJメニューの`Run -> Run WeatherForecastApplication`を選択するか、 WeatherForecastApplicationクラスの左にある緑色の三角マークをクリックしてください。
+IntelliJメニューの`Run -> Run WeatherForecastApplication`を選択するか、` WeatherForecastApplication`クラスの左にある緑色の三角マークをクリックしてください。
 
 ターミナル等から起動する場合： 
 
