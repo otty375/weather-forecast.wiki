@@ -2,12 +2,20 @@
 
 ## 演習0 SPRING INITIALIZRで最小限のプロジェクトを始めよう
 
+まず演習に入る準備として、SpringBootのプロジェクトを始めたい時はどうすればいいの？というところから始めます。
+
+SPRING INITIALIZRというWebサイトから最小限のSpringBootプロジェクトをダウンロードできます。
+
+実際にダウンロードして、SpringBootのプロジェクトがどのような構成になっているか確認しましょう！
+
 ### 演習0-1 プロジェクトのダウンロードとインポートをしよう
 以下のURLからSpringBootプロジェクトをダウンロードできます。
 
 https://start.spring.io/
 
-デフォルトの設定のまま`Generate Project`を押してダウンロードしましょう。`demo.zip`というファイルがダウンロードされます。
+今回はデフォルトの設定のままで構いませんので、`Generate Project`を押してダウンロードしましょう。
+
+`demo.zip`というファイルがダウンロードされます。
 
 `demo.zip`を任意の場所で解凍して下さい。`demo`フォルダが生成されます。
 
@@ -43,8 +51,8 @@ IntelliJ IDEAでのインポート方法：
 - src/main/java/com/example/demo/DemoApplication.java
   - アプリケーションのエントリーポイント
   - @SpringBootApplicationアノテーションの中身を見てみよう
-    - `右クリック - Go To - Declaration`
-    - Macはcommandを押しながらクリックでも飛べます
+    - IntelliJで`右クリック - Go To - Declaration`
+      - Macはcommandを押しながらクリックでも飛べます
     - @EnableAutoConfiguration
     - @SpringBootConfiguration
     - @ComponentScan
@@ -57,7 +65,7 @@ IntelliJ IDEAでのインポート方法：
 
 <img width="1000" alt="default" src="https://user-images.githubusercontent.com/29173876/52957235-9062fb00-33d4-11e9-8be4-f62713df7fab.png">
 
-この流れを頭に入れつつ、Springアプリケーションの実装を始めていきましょう！
+この流れを頭に入れつつアプリケーションの実装を始めていきましょう！
 
 ### 演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう
 ここからは`weather-forecast-handson`フォルダ配下のファイルを編集していきます。
@@ -68,7 +76,7 @@ IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
 
 このファイルにWebアプリケーションを作るために必要なStarterを追加します。
 
-`<dependencies> ~ </dependencies>`の間に以下の設定をコピペして下さい。
+`<dependencies> ~ </dependencies>`の間に以下の設定をコピー＆ペーストして下さい。
 
 ```
 <dependency>
@@ -77,26 +85,28 @@ IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
 </dependency>
 ```
 
-参考：
+> 参考：
 pom.xmlの自動インポート設定をONにすると、pom.xmlを修正するだけで自動でパッケージをインストールしてくれます。
 設定方法は以下の２つです。
-
 # TODO設定方法
 
 ### 演習1-2 他のMavenの設定を確認しよう（編集不要）
-`<dependencies> ~ </dependencies>`の間に`lombok`と`spring-boot-starter-thymeleaf`が設定済みであることを確認して下さい。
+
+引き続きpom.xmlを見てください。
+
+`<dependencies> ~ </dependencies>`の間に`lombok`と`spring-boot-starter-thymeleaf`の依存設定がされていることを確認して下さい。
 
 `lombok`はSpringとは関係のないライブラリで、getterメソッドやsetterメソッドなどを書く手間を省略するために設定してあります。
 
-`spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ViewテンプレートのThymeleafを使うために設定してあります。
+`spring-boot-starter-thymeleaf`はSpringBootのライブラリで、ビューテンプレートのThymeleafを使うために設定してあります。
 
-以上でMavenの設定は終了です。
+以上で演習1のMavenの設定は終了です。
 
-## 演習3 使用するリソースを確認しよう
+## 演習2 使用するリソースを確認しよう
 
 ここからはJavaのコードを修正していきます。
 
-### 演習3-1 天気予報リソースクラスを確認しよう（編集不要）
+### 演習2-1 天気予報リソースクラスを確認しよう（編集不要）
 以下のファイルを開いて下さい。
 
 `src/main/java/com/example/weatherforecast/resource/WeatherForecast.java`
@@ -107,20 +117,20 @@ pom.xmlの自動インポート設定をONにすると、pom.xmlを修正する�
 詳細な仕様を知りたい場合は以下のサイトを参照して下さい。
 http://weather.livedoor.com/weather_hacks/webservice
 
-### 演習3-2 lombokのアノテーションを確認しよう（編集不要）
+### 演習2-2 lombokのアノテーションを確認しよう（編集不要）
 クラスにlombokライブラリの`@Getter`アノテーションがついていることを確認して下さい。
 
 このアノテーションをつけるとフィールドのgetterメソッドを自動で生成してくれます。
 
 今回のようにフィールドが多い場合などにコード量を削減できます。
 
-以上で天気予報リソースクラスの確認は終了です。
+以上で演習2の天気予報リソースクラスの確認は終了です。
 
-## 演習4 コントローラ層を作成しよう
+## 演習3 コントローラ層を作成しよう
 
 ここからはコントローラ層の実装をしていきます。
 
-### 演習4-1 コントローラのBean定義をしよう
+### 演習3-1 コントローラのBean定義をしよう
 以下のファイルを開いて下さい。
 
 `src/main/java/com/example/weatherforecast/controller/WeatherController.java`
@@ -131,14 +141,14 @@ http://weather.livedoor.com/weather_hacks/webservice
 
 このクラスがBean定義してほしいクラスだとわかるように、`@Controller`アノテーションを付与して下さい。
 
-### 演習4-2 リクエストマッピングの設定をしよう
+### 演習3-2 リクエストマッピングの設定をしよう
 
 `WeatherController`クラスの`getWeather`メソッドを確認して下さい。
 
 `/weather`というURLに`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにしたいため、
 `getWeather`メソッドに`@RequestMapping(value = "/weather", method = GET)`アノテーションをつけて下さい。
 
-### 演習4-3 リクエストパラメータの設定をしよう
+### 演習3-3 リクエストパラメータの設定をしよう
 
 今回のアプリケーションではリクエストパラメータとして`city={都道府県をローマ字で指定}`を設定します。
 cityパラメータが省略された時は東京の天気を取得することにしたいので、`getWeather`メソッドの第二引数の`String city`の前に以下の設定を追加してください。
@@ -146,13 +156,13 @@ cityパラメータが省略された時は東京の天気を取得すること�
 @RequestParam(name = "city", defaultValue = "tokyo")
 ```
 
-以上でコントローラの設定は終了です。
+以上で演習3のコントローラ層の作成は終了です。
 
-## 演習5 サービス層のJava Configファイルを作成しよう
+## 演習4 サービス層のJava Configファイルを作成しよう
 
 ここからはサービス層を実装していきます。
 
-### 演習5-1 Java Configファイルの設定をしよう
+### 演習4-1 Java Configファイルの設定をしよう
 以下のファイルを開いて下さい。
 
 `src/main/java/com/example/weatherforecast/service/ServiceConfiguration.java`
@@ -163,7 +173,7 @@ cityパラメータが省略された時は東京の天気を取得すること�
 
 ServiceConfigurationがConfigファイルであることの目印の`@Configuration`アノテーションを付けて下さい。
 
-### 演習5-2 RestTemplateのBean定義をしよう
+### 演習4-2 RestTemplateのBean定義をしよう
 
 今回はSpringのRestTemplateクラスをBean定義します。
 
@@ -173,21 +183,19 @@ Bean登録したいRestTemplateというクラスをnewして返しています�
 
 Bean定義したいものだとわかるよう、restTemplateメソッドに`@Bean`アノテーションを付けてください。
 
-参考：
+> 参考：
 RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラスです。
-
 今回は外部の天気予報APIを呼び出すために使用します。
-
 今回は特に初期化処理は行わずにインスタンスの生成だけして返していますが、newしたインスタンスに対して初期値の設定などをしてからBean定義することも可能です。
-
 例）タイムアウト時間を独自に設定したいときなど
 
+以上で演習4のサービス層のJava Configファイル作成は終了です。
 
-## 演習6 サービス層を作成してインジェクションしよう
+## 演習5 サービス層を作成してインジェクションしよう
 
 引き続きサービス層の実装をしていきます。
 
-### 演習6-1 サービスのBean定義をしよう
+### 演習5-1 サービスのBean定義をしよう
 以下のファイルを開いてください。
 
 `src/main/java/com/example/weatherforecast/service/WeatherForecastServiceImpl.java`
@@ -198,7 +206,7 @@ RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラ�
 
 Bean定義したいクラスだとわかるように`@Service`アノテーションを付与して下さい。
 
-### 演習6-2 メソッドの処理を確認しよう（編集不要）
+### 演習5-2 メソッドの処理を確認しよう（編集不要）
 
 `getWeather`メソッドの処理を確認してください。
 
@@ -208,7 +216,7 @@ Bean定義したいクラスだとわかるように`@Service`アノテーショ
 
 `getForObject`メソッドでは第一引数にURLを、第二引数にレスポンスのJavaオブジェクトを、第三引数にURLのテンプレート部分に代入する変数を指定しています。
 
-### 演習6-3 RestTemplateをコンストラクタインジェクションしよう
+### 演習5-3 RestTemplateをコンストラクタインジェクションしよう
 
 サービスクラスではRestTemplateを使用したいので、サービスクラスにRestTemplateをインジェクションしましょう。
 
@@ -227,13 +235,13 @@ public WeatherForecastServiceImpl(RestTemplate restTemplate) {
 }
 ```
 
-以上でサービスクラスの実装は終了です。
+以上で演習5のサービス層の作成とインジェクションは終了です。
 
-## 演習7 コントローラ層にサービス層をインジェクションしよう
+## 演習6 コントローラ層にサービス層をインジェクションしよう
 
 ここからはコントローラ層でサービス層を利用するための実装をします。
 
-### 演習7-1 WeatherServiceをコンストラクタインジェクションしよう
+### 演習6-1 WeatherServiceをコンストラクタインジェクションしよう
 
 再度`WeatherController`クラスを開いてください。
 `src/main/java/com/example/weatherforecast/controller/WeatherController.java`
@@ -255,7 +263,7 @@ public WeatherController(WeatherForecastService weatherService) {
 }
 ```
 
-参考：
+> 参考：
 コントローラクラスでフィールドとして持つのは`WeatherForecastServiceImpl`クラスではなく`WeatherForecastService`インターフェースとしています。
 
 実装クラスではなくインターフェースにすることで、以下のようなメリットがあります。
@@ -263,13 +271,13 @@ public WeatherController(WeatherForecastService weatherService) {
 - 実装クラスの変更がコントローラクラスに与える影響を最小限にすることができる
 - 実装クラスが未完成でもコントローラクラスのテスト用にWeatherServiceインターフェースを実装したクラスを用意してコントローラクラスのテストを先に書くことができる
 
-以上でコントローラクラスでサービスクラスをインジェクションする実装は終了です。
+以上で演習6のコントローラクラスにサービスクラスをインジェクションする実装は終了です。
 
-## 演習8 コントローラ層からビュー層への受け渡しを確認しよう
+## 演習7 コントローラ層からビュー層への受け渡しを確認しよう
 
 ここからはコントローラ層で処理した結果がビュー層へどう受け渡されているかを確認します。
 
-### 演習8-1 コントローラ層でModelに情報を詰めていることを確認しよう（編集不要）
+### 演習7-1 コントローラ層でModelに情報を詰めていることを確認しよう（編集不要）
 
 引き続き`WeatherController`クラスを見てください。
 `src/main/java/com/example/weatherforecast/controller/WeatherController.java`
@@ -294,7 +302,7 @@ model.addAttribute("forecasts", weatherForecast.getForecasts());
 このあとビューを確認するときにも"title"と"forecasts"というデータ名が出てきます。
 
 
-### 演習8-2 コントローラ層でビュー名を返していることを確認しよう（編集不要）
+### 演習7-2 コントローラ層でビュー名を返していることを確認しよう（編集不要）
 
 引き続き`WeatherController`クラスを見てください。
 
@@ -310,7 +318,7 @@ return "weather";
 
 今回の場合はデフォルトで`src/main/resources/templates`フォルダ配下にあるhtmlファイルのうちビュー名が一致するものが該当します。
 
-### 演習8-3 ビュー名に対応したHTMLファイルを確認しよう（編集不要）
+### 演習7-3 ビュー名に対応したHTMLファイルを確認しよう（編集不要）
 
 それでは今回使うビューの中身を確認しましょう。
 
@@ -319,7 +327,7 @@ return "weather";
 
 中身はhtmlファイルですが、一部Thymeleaf独自の記法が含まれていますので、次に説明します。
 
-### 演習8-4 Thymeleafの確認をしよう（編集不要）
+### 演習7-4 Thymeleafの確認をしよう（編集不要）
 
 Thymeleafで文字列を表示している部分の説明をします。
 
@@ -382,15 +390,15 @@ model.addAttribute("forecasts", weatherForecast.getForecasts());
 Thymeleafについて詳しく知りたい場合は公式ページをご覧ください。
 https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 
-以上でビューの確認は終了です。
+以上で演習7のコントローラからビューへの受け渡しの確認は終了です。
 
-## 演習9 例外ハンドリングを設定
+## 演習8 例外ハンドリングを設定
 
 ここまでの演習で正常処理の実装が一通り終わりました。
 
 ここからは異常系として、cityパラメータに適当な文字列を入力された時に何かしらのエラーを返す処理を実装します。
 
-### 演習9-1 例外をスローしている処理を確認しよう（編集不要）
+### 演習8-1 例外をスローしている処理を確認しよう（編集不要）
 
 以下のファイルを開いてください。
 `src/main/java/com/example/weatherforecast/resource/CityEnum.java`
@@ -402,7 +410,7 @@ https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 引数で渡された地域が存在しない場合は`CityNotFoundException`という例外をスローしていることを確認してください。
 
 
-### 演習9-2 コントローラ層で例外をハンドリングしてみよう
+### 演習8-2 コントローラ層で例外をハンドリングしてみよう
 
 CityEnumでスローされた例外をコントローラクラスでハンドリングする設定を追加します。
 
@@ -420,7 +428,7 @@ CityEnumでスローされた例外をコントローラクラスでハンドリ
 @ExceptionHandler({CityNotFoundException.class})
 ```
 
-### 演習9-3 例外が起きたときのビューを確認しよう（編集不要）
+### 演習8-3 例外が起きたときのビューを確認しよう（編集不要）
 
 `CityNotFoundException`が起きた時のビューを確認しましょう。
 
@@ -429,14 +437,14 @@ CityEnumでスローされた例外をコントローラクラスでハンドリ
 
 このhtmlファイルではデータの埋め込みは行わないため、単純なhtmlファイルとなっています。
 
-以上でエラー発生時の設定は終了です。
+以上で演習8の例外ハンドリング設定は終了です。
 
-## 演習10 アプリケーションを実行してみよう
+## 演習9 アプリケーションを実行してみよう
 
 ここまでで一通りの実装が終わりました。
 最後に必要な設定をして、実際にアプリケーションを実行してみましょう。
 
-### 演習10-1 エントリーポイントにSpringBootの設定をしよう
+### 演習9-1 エントリーポイントにSpringBootの設定をしよう
 
 以下のファイルを開いてください。
 `src/main/java/com/example/weatherforecast/WeatherForecastApplication.java`
@@ -445,7 +453,7 @@ CityEnumでスローされた例外をコントローラクラスでハンドリ
 
 `WeatherForecastApplication`クラスに`@SpringBootApplication`を付けましょう。
 
-### 演習10-2 アプリケーションを起動しよう
+### 演習9-2 アプリケーションを起動しよう
 
 ここまで来たら全てのコンパイルエラーが解消されてアプリケーションが実行できる状態です。
 
@@ -481,7 +489,7 @@ IntelliJから起動する場合：
 ```
 
 
-参考：
+> 参考：
 ターミナル等から起動する場合で使用した`./mvnw spring-boot:run`コマンドは以下の2つのコマンドと同等です。
 ```
 ./mvnw package
@@ -496,7 +504,7 @@ java -jar target/weather-forecast-0.0.1-SNAPSHOT.jar
 
 jarの生成と実行をまとめたものが`./mvnw spring-boot:run`コマンドなります。
 
-### 演習10-3 アプリケーションを画面で確認しよう
+### 演習9-3 アプリケーションを画面で確認しよう
 
 アプリケーションの起動に成功したら、ブラウザから以下のURLにアクセスしてください。
 
@@ -508,7 +516,7 @@ http://localhost:8080/weather
 
 <img width="413" alt="2019-02-16 15 55 37" src="https://user-images.githubusercontent.com/29173876/52895864-8fc73a80-3203-11e9-849f-2a00aca55661.png">
 
-### 演習10-4 リクエストパラメータを設定した時の動作を確認しよう
+### 演習9-4 リクエストパラメータを設定した時の動作を確認しよう
 
 リクエストパラメータを変えることで地域を選択できるように実装しました。
 
@@ -519,7 +527,7 @@ http://localhost:8080/weather?city=kanagawa
 
 指定した都道府県の画面が表示されればOKです！
 
-### 演習10-5 エラーが起きた時の動作を確認しよう
+### 演習9-5 エラーが起きた時の動作を確認しよう
 
 リクエストパラメータで都道府県以外の文字列が指定された時はエラーページに遷移するように実装しました。
 
@@ -531,7 +539,7 @@ http://localhost:8080/weather?city=hoge
 `対応していない地域が指定されました。`という画面が表示されればOKです！
 
 
-### 演習10-6 アプリケーションの起動ログを見てみよう
+### 演習9-6 アプリケーションの起動ログを見てみよう
 
 最後にブラウザではなくコンソールにうつり、アプリケーションのログをみてみましょう。
 
@@ -568,7 +576,7 @@ http://localhost:8080/weather?city=hoge
 2019-02-18 22:03:28.629  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 10 ms
 ```
 
-### 演習10-7 アプリケーションを終了しよう
+### 演習9-7 アプリケーションを終了しよう
 
 動作確認が終わったらアプリケーションを終了させましょう。
 
