@@ -120,7 +120,7 @@ http://weather.livedoor.com/weather_hacks/webservice
 
 ここからはコントローラ層の実装をしていきます。
 
-### 演習4-1 コントローラの設定をしよう
+### 演習4-1 コントローラのBean定義をしよう
 以下のファイルを開いて下さい。
 
 `src/main/java/com/example/weatherforecast/controller/WeatherController.java`
@@ -163,7 +163,7 @@ cityパラメータが省略された時は東京の天気を取得すること�
 
 ServiceConfigurationがConfigファイルであることの目印の`@Configuration`アノテーションを付けて下さい。
 
-### 演習5-2 RestTemplateをBean定義しよう
+### 演習5-2 RestTemplateのBean定義をしよう
 
 今回はSpringのRestTemplateクラスをBean定義します。
 
@@ -187,7 +187,7 @@ RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラ�
 
 引き続きサービス層の実装をしていきます。
 
-### 演習6-1 サービスの設定をしよう
+### 演習6-1 サービスのBean定義をしよう
 以下のファイルを開いてください。
 
 `src/main/java/com/example/weatherforecast/service/WeatherForecastServiceImpl.java`
@@ -208,7 +208,7 @@ Bean定義したいクラスだとわかるように`@Service`アノテーショ
 
 `getForObject`メソッドでは第一引数にURLを、第二引数にレスポンスのJavaオブジェクトを、第三引数にURLのテンプレート部分に代入する変数を指定しています。
 
-### 演習6-3 RestTemplateをインジェクションしよう
+### 演習6-3 RestTemplateをコンストラクタインジェクションしよう
 
 サービスクラスではRestTemplateを使用したいので、サービスクラスにRestTemplateをインジェクションしましょう。
 
@@ -233,7 +233,7 @@ public WeatherForecastServiceImpl(RestTemplate restTemplate) {
 
 ここからはコントローラ層でサービス層を利用するための実装をします。
 
-### 演習7-1 WeatherServiceをインジェクションしよう
+### 演習7-1 WeatherServiceをコンストラクタインジェクションしよう
 
 再度`WeatherController`クラスを開いてください。
 `src/main/java/com/example/weatherforecast/controller/WeatherController.java`
@@ -496,7 +496,7 @@ java -jar target/weather-forecast-0.0.1-SNAPSHOT.jar
 
 jarの生成と実行をまとめたものが`./mvnw spring-boot:run`コマンドなります。
 
-### 演習10-2 アプリケーションを画面で確認しよう
+### 演習10-3 アプリケーションを画面で確認しよう
 
 アプリケーションの起動に成功したら、ブラウザから以下のURLにアクセスしてください。
 
@@ -508,7 +508,7 @@ http://localhost:8080/weather
 
 <img width="413" alt="2019-02-16 15 55 37" src="https://user-images.githubusercontent.com/29173876/52895864-8fc73a80-3203-11e9-849f-2a00aca55661.png">
 
-### 演習10-3 リクエストパラメータを設定した時の動作を確認しよう
+### 演習10-4 リクエストパラメータを設定した時の動作を確認しよう
 
 リクエストパラメータを変えることで地域を選択できるように実装しました。
 
@@ -519,7 +519,7 @@ http://localhost:8080/weather?city=kanagawa
 
 指定した都道府県の画面が表示されればOKです！
 
-### 演習10-3 エラーが起きた時の動作を確認しよう
+### 演習10-5 エラーが起きた時の動作を確認しよう
 
 リクエストパラメータで都道府県以外の文字列が指定された時はエラーページに遷移するように実装しました。
 
@@ -531,7 +531,7 @@ http://localhost:8080/weather?city=hoge
 `対応していない地域が指定されました。`という画面が表示されればOKです！
 
 
-### 演習10-4 アプリケーションの起動ログを見てみよう
+### 演習10-6 アプリケーションの起動ログを見てみよう
 
 最後にブラウザではなくコンソールにうつり、アプリケーションのログをみてみましょう。
 
@@ -568,7 +568,7 @@ http://localhost:8080/weather?city=hoge
 2019-02-18 22:03:28.629  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 10 ms
 ```
 
-### 演習10-3 アプリケーションを終了しよう
+### 演習10-7 アプリケーションを終了しよう
 
 動作確認が終わったらアプリケーションを終了させましょう。
 
