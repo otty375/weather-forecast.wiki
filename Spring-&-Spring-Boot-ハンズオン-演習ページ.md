@@ -447,7 +447,7 @@ https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 
 このEnumでは都道府県の県庁所在地のID番号を紐付けています。
 
-このEnumの`getCity`メソッドをみてください。
+このEnumの`getCity`メソッドを見てください。
 
 引数で渡された地域が存在しない場合は`CityNotFoundException`という例外をスローしていることを確認してください。
 
