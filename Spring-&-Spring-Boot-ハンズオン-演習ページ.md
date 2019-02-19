@@ -22,11 +22,6 @@ https://start.spring.io/
 
 IntelliJ IDEAで`demo`フォルダをMavenプロジェクトとしてインポートして下さい。
 
-IntelliJ IDEAでのインポート方法：
-
-`File -> New -> Project from Existing Sources...` でdemoフォルダを選択して `Open`
-
-# TODOキャプチャ
 
 ***
 ### 演習0-2 プロジェクトの内容物を確認しよう
