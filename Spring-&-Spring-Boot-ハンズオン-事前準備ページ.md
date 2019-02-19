@@ -11,7 +11,7 @@
 
 ## プロジェクトのインポート
 
-IntelliJ IDEAで以下の手順でプロジェクトをMavenプロジェクトとしてインポートしてください。
+IntelliJ IDEAで以下の手順でMavenプロジェクトとしてインポートしてください。
 
 ***
 1. `File -> New -> Project from Existing Sources...`をクリックします
