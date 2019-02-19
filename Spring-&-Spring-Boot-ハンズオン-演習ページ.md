@@ -101,7 +101,9 @@ TODO設定方法
 
 引き続き`pom.xml`を見てください。
 
-`<dependencies> ~ </dependencies>`の間に`lombok`と`spring-boot-starter-thymeleaf`の依存設定がされていることを確認して下さい。
+`<dependencies> ~ </dependencies>`の間に設定されている依存関係を確認してください。
+
+`spring-boot-starter`, `spring-boot-starter-test`は演習0で出てきたものです。
 
 `lombok`はSpringとは関係のないライブラリで、getterメソッドやsetterメソッドなどを書く手間を省略するために設定してあります。
 
