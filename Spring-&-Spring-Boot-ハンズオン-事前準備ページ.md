@@ -18,26 +18,28 @@ IntelliJ IDEAで以下の手順でMavenプロジェクトとしてインポー�
 
 <img width="662" alt="2019-02-16 16 07 17" src="https://user-images.githubusercontent.com/29173876/53002348-e0db6680-346f-11e9-9e5c-58f170c8a5a5.png">
 
+***
+2. フォルダ選択画面になるので、演習用プロジェクトのフォルダ`weather-forecast`を選択してください
 
 
 ***
-2. `Import project from external model`を選び`Maven`を選択して`Next`をクリックします
+3. `Import project from external model`を選び`Maven`を選択して`Next`をクリックします
 
 <img width="736" alt="2019-02-19 22 56 05" src="https://user-images.githubusercontent.com/29173876/53022200-054e3780-349e-11e9-9588-695263b2cae7.png">
 
 ***
-3.`Search for projects recursively`にチェックを入れて`Next`をクリックします
+4.`Search for projects recursively`にチェックを入れて`Next`をクリックします
 
 
 <img width="736" alt="2019-02-19 22 56 15" src="https://user-images.githubusercontent.com/29173876/53022015-b3a5ad00-349d-11e9-8982-7370cb1c4c33.png">
 
 
 ***
-4. `[weather-forecast-answer]`と`[weather-forecast-handson]`にチェックが入っていることを確認して`Next`をクリックします
+5. `[weather-forecast-answer]`と`[weather-forecast-handson]`にチェックが入っていることを確認して`Next`をクリックします
 <img width="734" alt="2019-02-19 22 56 25" src="https://user-images.githubusercontent.com/29173876/53022016-b43e4380-349d-11e9-83b5-4a5d22338be1.png">
 
 ***
-5. その後はデフォルトの設定で`Finish`まで進んでください。
+6. その後はデフォルトの設定で`Finish`まで進んでください。
 
 
 以上でプロジェクトのインポートは終了です。
