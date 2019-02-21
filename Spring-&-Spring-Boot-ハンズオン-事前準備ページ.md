@@ -9,6 +9,27 @@
 - 演習用プロジェクトをクローンもしくはダウンロードしておいてください。
   - https://github.com/otty375/weather-forecast
 
+## （2019/02/22追記）IntelliJにプラグインのインストール
+
+今回のハンズオンではlombokというライブラリを使用するため、IntelliJにlombok用のプラグインをインストールします。
+
+プラグインをインストールしなくてもアプリケーションの実行には影響しませんが、エディタ上で`Cannot resolve method 'getXxx()'`といったエラーが出てしまうため、以下の手順でインストールしてください。
+
+***
+1. `IntelliJ IDEA -> Preferences...`をクリックしてください。
+<img width="188" alt="2019-02-21 19 44 38" src="https://user-images.githubusercontent.com/29173876/53163331-2be0af80-3611-11e9-8cc7-d672326345e1.png">
+
+***
+2. 左側のリストから`Plugins`を開き、右側の入力欄に`lombok`と入力して検索してください。
+
+検索結果にある`Lombok Plugin`の`Install`をクリックし、インストールが終わると再起動を促されますので再起動してください。
+
+※画面の見た目はIntelliJのバージョンによって異なる場合があります。
+
+<img width="700" alt="2019-02-21 21 10 40" src="https://user-images.githubusercontent.com/29173876/53168348-c941e080-361d-11e9-8763-2e8285ab2d1d.png">
+
+以上でIntelliJにプラグインのインストールは終了です。
+
 ## 演習用プロジェクトのインポート
 
 IntelliJ IDEAで以下の手順でMavenプロジェクトとしてインポートしてください。
