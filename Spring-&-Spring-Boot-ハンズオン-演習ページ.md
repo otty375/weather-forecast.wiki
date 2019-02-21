@@ -10,9 +10,21 @@ SPRING INITIALIZRというWebサイトから最小限のSpringBootプロジェ�
 
 ***
 ### 演習0-1 プロジェクトのダウンロードとインポートをしよう
-以下のURLからSpringBootプロジェクトをダウンロードできます。
+以下のURLを開いてください。
 
 https://start.spring.io/
+
+以下のようなページとなっています。
+
+<img width="1261" alt="2019-02-21 19 19 21" src="https://user-images.githubusercontent.com/29173876/53161648-b8896e80-360d-11e9-9c65-1dd09a692d38.png">
+
+このページでビルドツールや言語やSpringBootのバーションを選択できます。
+
+またパッケージ名や依存パッケージの選択もできます。
+
+ページ下部の` Switch to the full version.`リンクを押すと以下のような画面が表示され詳細な設定を追加することができます。
+
+<img width="1174" alt="2019-02-21 19 19 42" src="https://user-images.githubusercontent.com/29173876/53161649-b8896e80-360d-11e9-8779-947e23e037ca.png">
 
 今回はデフォルトの設定のままで構いませんので、`Generate Project`を押してダウンロードしましょう。
 
@@ -22,15 +34,21 @@ https://start.spring.io/
 
 IntelliJ IDEAで`demo`フォルダをMavenプロジェクトとしてインポートして下さい。
 
+インポートの方法は以下を参考にしてください。ただし手順4.の`Search for projects recursively`のチェックは無くて構いません。
+
+[Spring & Spring Boot ハンズオン 事前準備ページ](https://github.com/otty375/weather-forecast/wiki/Spring-&-Spring-Boot-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3-%E4%BA%8B%E5%89%8D%E6%BA%96%E5%82%99%E3%83%9A%E3%83%BC%E3%82%B8)
 
 ***
 ### 演習0-2 プロジェクトの内容物を確認しよう
+
+IntelliJで`demo`フォルダを開き、内容物を確認していきます。
+
 - mvnw
   - Maven Wrapper
-  - そもそもMavenとは
-    - Javaのプロジェクト管理ツール。テストやコンパイルやjarの生成など行ってくれる
-  - 端末にMavenがインストールされていなくてもMavenコマンドが実行できる
-  - 参考： Maven以外にgradleというツールを使用することもある
+  - そもそもMavenとは？
+    - Javaのプロジェクト管理ツールです。テストやコンパイルやjarの生成など行ってくれます
+  - 端末にMavenがインストールされていなくてもMavenコマンドが実行できます
+  - 参考： Maven以外にgradleというツールを使用することもあります
 - pom.xml
   - Mavenの設定ファイル
   - parent： このプロジェクトの親プロジェクトを設定するところ
@@ -43,16 +61,20 @@ IntelliJ IDEAで`demo`フォルダをMavenプロジェクトとしてインポ�
       - Spring Boot Testを使うためのstarter（今回はテストはハンズオン対象外です）
   - build：ビルドの設定をするところ
     - spring-boot-maven-plugin
-      - 実行可能クラスの目印になるpublic static void main()メソッドを探す
-      - クラスパスにある全てのjarたちを一つのjarにまとめてビルドする
+      - 実行可能クラスの目印になるpublic static void main()メソッドを探します
+      - クラスパスにある全てのjarたちを一つのjarにまとめてビルドします
 - src/main/java/com/example/demo/DemoApplication.java
-  - アプリケーションのエントリーポイント
+  - アプリケーションのエントリーポイントです
   - @SpringBootApplicationアノテーションの中身を見てみよう
     - IntelliJで`右クリック - Go To - Declaration`
       - Macはcommandを押しながらクリックでも飛べます
     - @EnableAutoConfiguration
+      - SpringBootが必要な設定を自動で読み込んでくれます
     - @SpringBootConfiguration
+      - SpringBootのConfigファイルの目印
+      - 中身をたどっていくと@Configurationが出てきます
     - @ComponentScan
+      - Springはこの目印があるクラスを起点にしてBeanを探していきます
 
 ***
 ## 演習1 weather-forecastアプリケーションの実装を始めよう
