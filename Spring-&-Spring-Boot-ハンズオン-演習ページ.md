@@ -120,7 +120,7 @@ IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
 
 <img width="188" alt="2019-02-21 19 44 38" src="https://user-images.githubusercontent.com/29173876/53163331-2be0af80-3611-11e9-8cc7-d672326345e1.png">
 
-2. 左側のリストから`Build, Execution, Deployment -> Build Tools -> Maven -> Importing`を開き、右側上部の`Import Maven projects automatically`にチェックを入れてOKとしてください。
+2. 左側のリストから`Build, Execution, Deployment -> Build Tools -> Maven -> Importing`を開き、右側上部の`Import Maven projects automatically`にチェックを入れて`Apply`をクリックした後に`OK`としてください。
 
 <img width="700" alt="2019-02-21 19 42 18" src="https://user-images.githubusercontent.com/29173876/53163329-2b481900-3611-11e9-9249-2f2aaebade70.png">
 
@@ -194,6 +194,12 @@ http://weather.livedoor.com/weather_hacks/webservice
 `/weather`というURLに`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにしたいため、
 
 `getWeather`メソッドに`@RequestMapping(value = "/weather", method = GET)`アノテーションをつけて下さい。
+
+参考：
+
+`@RequestMapping`アノテーションが赤字でエラーになる場合は`pom.xml`の自動インポートがOFFになっています。
+
+その場合「演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう」の「参考」の手順2.を参照してONにしてください。
 
 ***
 ### 演習3-3 リクエストパラメータの設定をしよう
