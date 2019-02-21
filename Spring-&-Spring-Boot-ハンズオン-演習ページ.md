@@ -111,7 +111,16 @@ IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
 pom.xmlの自動インポート設定をONにすると、pom.xmlを修正するだけで自動でパッケージをインストールしてくれます。
 
 設定方法は以下の２つです。
-TODO設定方法
+
+1. pom.xmlを初めて修正した時に画面右下に以下のようなポップアップが表示されますので、`Enable Auto-import`をクリックします。
+<img width="401" alt="2019-02-16 16 27 38" src="https://user-images.githubusercontent.com/29173876/53162960-70b81680-3610-11e9-86db-6650db56fbef.png">
+
+2. 1.のポップアップを閉じてしまった場合などは`IntelliJ IDEA -> Preferences...`をクリックしてください。
+<img width="188" alt="2019-02-21 19 44 38" src="https://user-images.githubusercontent.com/29173876/53163331-2be0af80-3611-11e9-8cc7-d672326345e1.png">
+
+左側リストから`Build, Execution, Deployment -> Build Tools -> Maven -> Importing`を開き、右側上部の`Import Maven projects automatically`にチェックを入れてOKとしてください。
+<img width="700" alt="2019-02-21 19 42 18" src="https://user-images.githubusercontent.com/29173876/53163329-2b481900-3611-11e9-9249-2f2aaebade70.png">
+
 
 ***
 ### 演習1-2 他のMavenの設定を確認しよう（編集不要）
