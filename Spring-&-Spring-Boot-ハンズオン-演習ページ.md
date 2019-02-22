@@ -1,5 +1,20 @@
 # Spring & Spring Boot ハンズオン 演習ページ
 
+## はじめに
+
+講義パートの資料は以下にアップロードしてあります。
+
+[Spring & Spring Boot 基本のキ](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner)
+
+理解を深めるために、演習を進めながら適宜資料を見返していただいて構いません。
+
+また、本演習では事前準備が完了していることを前提にしています。
+
+事前準備が完了していない場合は下記のページから準備をお願いします。
+
+[Spring & Spring Boot ハンズオン 事前準備ページ](https://github.com/otty375/weather-forecast/wiki/Spring-&-Spring-Boot-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3-%E4%BA%8B%E5%89%8D%E6%BA%96%E5%82%99%E3%83%9A%E3%83%BC%E3%82%B8)
+
+***
 ## 演習0 SPRING INITIALIZRで最小限のプロジェクトを始めよう
 
 まず演習に入る準備として、SpringBootのプロジェクトを始める時はどうすればいいの？というところからスタートします。
@@ -80,6 +95,14 @@ IntelliJで`demo`フォルダを開き、内容物を確認していきます。
 ## 演習1 weather-forecastアプリケーションの実装を始めよう
 
 ここからはweather-forecastアプリケーションの実装を始めます。
+
+今回のアプリケーションは、指定された都道府県の天気予報を表示するWebアプリケーションです。
+
+天気予報の情報取得には以下の「お天気Webサービス」を利用しています。
+
+http://weather.livedoor.com/weather_hacks/webservice
+
+上記サービスから取得した情報を成形して表示します。
 
 今回のアプリケーションのシーケンス図は以下の通りです。
 
@@ -636,7 +659,7 @@ http://localhost:8080/weather?city=hoge
 
 最後にブラウザではなくコンソールにうつり、アプリケーションのログをみてみましょう。
 
-アプリケーションのログを起動ログを見ると、組み込みTomcatやWebApplicationContextが初期化されていることがわかります。
+アプリケーションのログを起動ログを見ると、組み込みTomcatやWebApplicationContext(Webアプリケーション用のDIコンテナ)が初期化されていることがわかります。
 
 ```
   .   ____          _            __ _ _
@@ -661,7 +684,7 @@ http://localhost:8080/weather?city=hoge
 ```
 
 
-また、ブラウザからアクセスした時にSpring MVCのDispatcherServletが初期化されるログが出力されます。
+また、ブラウザからアクセスした時にSpring MVCのDispatcherServlet(フロントコントローラ)が初期化されるログが出力されます。
 
 ```
 2019-02-18 22:03:28.619  INFO 931 --- [nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
@@ -684,4 +707,9 @@ IntelliJで終了する場合は、起動ログの左のメニューの赤い四
 動作確認が終わったらこまめに終了することをおすすめします。
 
 ***
-# 以上で演習は終了です。お疲れ様でした！
+## 以上で演習は終了です。お疲れ様でした！
+
+時間に余裕がある場合は、資料を読み返して復習したり以下の追加演習を行ったりしてみてください。
+
+[Spring & Spring Boot ハンズオン 追加演習ページ](
+https://github.com/otty375/weather-forecast/wiki/Spring-&-Spring-Boot-%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3-%E8%BF%BD%E5%8A%A0%E6%BC%94%E7%BF%92%E3%83%9A%E3%83%BC%E3%82%B8)
