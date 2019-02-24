@@ -37,7 +37,7 @@ https://start.spring.io/
 
 またパッケージ名や依存パッケージの選択もできます。
 
-ページ下部の` Switch to the full version.`リンクを押すと以下のような画面が表示され詳細な設定を追加することができます。
+ページ下部の`Switch to the full version.`リンクを押すと以下のような画面が表示され詳細な設定を追加することができます。
 
 <img width="1174" alt="2019-02-21 19 19 42" src="https://user-images.githubusercontent.com/29173876/53161649-b8896e80-360d-11e9-8779-947e23e037ca.png">
 
