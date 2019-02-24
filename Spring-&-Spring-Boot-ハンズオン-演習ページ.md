@@ -222,13 +222,13 @@ http://weather.livedoor.com/weather_hacks/webservice
 
 `/weather`というURLに`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにしたいため、
 
-`getWeather`メソッドに`@RequestMapping(value = "/weather", method = GET)`アノテーションをつけて下さい。
+`getWeather`メソッドに`@GetMapping(value = "/weather")`アノテーションをつけて下さい。
 
 > 講義資料の対応ページ： [RequestMapping](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=42)
 
 参考：
 
-`@RequestMapping`アノテーションが赤字でエラーになる場合は`pom.xml`の自動インポートがOFFになっています。
+`@GetMapping`アノテーションが赤字でエラーになる場合は`pom.xml`の自動インポートがOFFになっています。
 
 その場合「演習1-1 Mavenの設定にspring-boot-starter-webを追加しよう」の「参考」の手順2.を参照してONにしてください。
 
