@@ -57,7 +57,7 @@ IntelliJ IDEAで以下の手順でMavenプロジェクトとしてインポー�
 
 ***
 5. `[weather-forecast-answer]`と`[weather-forecast-handson]`にチェックが入っていることを確認して`Next`をクリックします
-<img width="734" alt="2019-02-19 22 56 25" src="https://user-images.githubusercontent.com/29173876/53022016-b43e4380-349d-11e9-83b5-4a5d22338be1.png">
+<img width="736" alt="2019-02-24 16 39 02" src="https://user-images.githubusercontent.com/29173876/53296462-d5fb4a00-3852-11e9-9832-92eb2a01d97c.png">
 
 ***
 6. その後はデフォルトの設定で`Finish`まで進んでください。
