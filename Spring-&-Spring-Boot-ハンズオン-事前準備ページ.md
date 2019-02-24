@@ -1,7 +1,7 @@
 # はじめに  
 事前準備に必要な手順は下記の通りです。
 
-- Java8をインストールしておいてください。
+- Java8以上をインストールしておいてください。
   - https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 - IntelliJ IDEA Community Edition をダウンロード・展開しておいてください。
   - https://www.jetbrains.com/idea/download/
