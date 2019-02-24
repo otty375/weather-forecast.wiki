@@ -351,8 +351,8 @@ private final WeatherForecastService weatherForecastService;
 今回はコンストラクタは一つなので@Autowiredアノテーションは省略可能ですが、インジェクションしていることをわかりやすくするために付与します。
 ```
 @Autowired
-public WeatherController(WeatherForecastService weatherService) {
-    this.weatherForecastService = weatherService;
+public WeatherForecastController(WeatherForecastService weatherForecastService) {
+    this.weatherForecastService = weatherForecastService;
 }
 ```
 
@@ -362,7 +362,7 @@ public WeatherController(WeatherForecastService weatherService) {
 実装クラスではなくインターフェースにすることで、以下のようなメリットがあります。
 
 - 実装クラスの変更がコントローラクラスに与える影響を最小限にすることができる
-- 実装クラスが未完成でもコントローラクラスのテスト用にWeatherServiceインターフェースを実装したクラスを用意してコントローラクラスのテストを先に書くことができる
+- 実装クラスが未完成でもコントローラクラスのテスト用にWeatherForecastServiceインターフェースを実装したクラスを用意してコントローラクラスのテストを先に書くことができる
 
 以上で演習6のコントローラクラスにサービスクラスをインジェクションする実装は終了です。
 
