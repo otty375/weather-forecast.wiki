@@ -76,7 +76,7 @@ IntelliJで`demo`フォルダを開き、内容物を確認していきます。
       - Spring Boot Testを使うためのstarter（今回はテストはハンズオン対象外です）
   - build：ビルドの設定をするところ
     - spring-boot-maven-plugin
-      - 実行可能クラスの目印になるpublic static void main()メソッドを探します
+      - 実行可能クラスの目印になる`main()`メソッドを探します
       - クラスパスにある全てのjarたちを一つのjarにまとめてビルドします
 - src/main/java/com/example/demo/DemoApplication.java
   - アプリケーションのエントリーポイントです
@@ -128,6 +128,8 @@ IntelliJ IDEAでMavenプロジェクトとして開いて下さい。
 	<artifactId>spring-boot-starter-web</artifactId>
 </dependency>
 ```
+
+> 講義資料の対応ページ： [今回使用するStarter](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=56)
 
 参考：
 
@@ -209,6 +211,8 @@ http://weather.livedoor.com/weather_hacks/webservice
 
 このクラスがBean定義してほしいクラスだとわかるように、`@Controller`アノテーションを付与して下さい。
 
+> 講義資料の対応ページ：[アノテーションベースのBean定義](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=21)、[Controllerとは](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=41)
+
 ***
 ### 演習3-2 リクエストマッピングの設定をしよう
 
@@ -217,6 +221,8 @@ http://weather.livedoor.com/weather_hacks/webservice
 `/weather`というURLに`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにしたいため、
 
 `getWeather`メソッドに`@RequestMapping(value = "/weather", method = GET)`アノテーションをつけて下さい。
+
+> 講義資料の対応ページ： [RequestMapping](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=42)
 
 参考：
 
@@ -255,6 +261,8 @@ cityパラメータが省略された時は東京の天気を取得すること�
 
 `ServiceConfiguration`クラスがConfigファイルであることの目印として`@Configuration`アノテーションを付けて下さい。
 
+> 講義資料の対応ページ： [Java ConfigベースのBean定義](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=20)
+
 ***
 ### 演習4-2 RestTemplateのBean定義をしよう
 
@@ -265,6 +273,8 @@ ServiceConfigurationクラスの`restTemplate`メソッドを確認してくだ�
 Bean登録したいRestTemplateというクラスをnewして返しています。
 
 Bean定義したいものだとわかるよう、restTemplateメソッドに`@Bean`アノテーションを付けてください。
+
+> 講義資料の対応ページ： [Java ConfigベースのBean定義](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=20)
 
 参考：
 RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラスです。
@@ -290,6 +300,8 @@ RestTemplateとはREST APIを呼び出すためのHTTPクライアントクラ�
 
 Bean定義したいクラスだとわかるように`@Service`アノテーションを付与して下さい。
 
+> 講義資料の対応ページ：[アノテーションベースのBean定義](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=21)
+
 ***
 ### 演習5-2 メソッドの処理を確認しよう（編集不要）
 
@@ -306,7 +318,7 @@ Bean定義したいクラスだとわかるように`@Service`アノテーショ
 
 サービスクラスではRestTemplateを使用したいので、サービスクラスにRestTemplateをインジェクションしましょう。
 
-`WeatherForecastServiceImpl`クラスのフィールドに以下をコピペします。
+`WeatherForecastServiceImpl`クラスのフィールドに以下をコピー＆ペーストします。
 ```
 private final RestTemplate restTemplate;
 ```
@@ -322,6 +334,8 @@ public WeatherForecastServiceImpl(RestTemplate restTemplate) {
     this.restTemplate = restTemplate;
 }
 ```
+
+> 講義資料の対応ページ：[コンストラクタインジェクション](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=31)
 
 以上で演習5のサービス層の作成とインジェクションは終了です。
 
@@ -339,14 +353,14 @@ public WeatherForecastServiceImpl(RestTemplate restTemplate) {
 
 コントローラクラスではWeatherForecastServiceを使用したいので、コントローラクラスにWeatherForecastServiceをインジェクションしましょう。
 
-WeatherForecastControllerクラスのフィールドに以下をコピペします。
+WeatherForecastControllerクラスのフィールドに以下をコピー＆ペーストします。
 ```
 private final WeatherForecastService weatherForecastService;
 ```
 
 コントローラクラスのコンストラクタを作成し、コンストラクタインジェクションの設定をしましょう。
 
-以下のコードを`WeatherForecastController`クラス内にコピペしてください。
+以下のコードを`WeatherForecastController`クラス内にコピー＆ペーストしてください。
 
 今回はコンストラクタは一つなので@Autowiredアノテーションは省略可能ですが、インジェクションしていることをわかりやすくするために付与します。
 ```
@@ -355,6 +369,8 @@ public WeatherForecastController(WeatherForecastService weatherForecastService) 
     this.weatherForecastService = weatherForecastService;
 }
 ```
+
+> 講義資料の対応ページ：[コンストラクタインジェクション](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=31)
 
 参考：
 コントローラクラスでフィールドとして持つのは`WeatherForecastServiceImpl`クラスではなく`WeatherForecastService`インターフェースとしています。
@@ -397,6 +413,9 @@ model.addAttribute("forecasts", weatherForecast.getForecasts());
 
 このあとビューを確認するときにも`title`と`forecasts`というデータ名が出てきます。
 
+> 講義資料の対応ページ：[Modelとは](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=43)、[Modelの流れの図①](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=45)
+
+
 ***
 ### 演習7-2 コントローラ層でビュー名を返していることを確認しよう（編集不要）
 
@@ -413,6 +432,8 @@ return "weather";
 リターンした後、Spring MVCの`ViewResolver`によってビューの完全パスが解決されてファイルの配置場所を特定することができます。
 
 今回の場合はデフォルトで`src/main/resources/templates`フォルダ配下にあるhtmlファイルのうちビュー名が一致するものが該当します。
+
+> 講義資料の対応ページ：[SpringMVCの内部処理](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=38)
 
 ***
 ### 演習7-3 ビュー名に対応したHTMLファイルを確認しよう（編集不要）
@@ -449,6 +470,8 @@ model.addAttribute("title", weatherForecast.getTitle());
 ```
 <h1>東京都 東京 の天気</h1>
 ```
+
+> 講義資料の対応ページ：[Modelの流れの図②](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=46)、[Modelの流れの図③](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=47)
 
 ***
 ### 演習7-5 Thymeleafでオブジェクトの表示の確認をしよう（編集不要）
@@ -565,6 +588,10 @@ CityEnumでスローされた例外をコントローラクラスでハンドリ
 
 `WeatherForecastApplication`クラスに`@SpringBootApplication`を付けましょう。
 
+`@SpringBootApplication`は演習0で出てきた通り`@EnableAutoConfiguration`などの様々なアノテーションをまとめたものです。
+
+> 講義資料の対応ページ：[Auto Configuration](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=53)
+
 ***
 ### 演習9-2 アプリケーションを起動しよう
 
@@ -573,10 +600,13 @@ CityEnumでスローされた例外をコントローラクラスでハンドリ
 実際にアプリケーションを起動してみましょう！
 
 IntelliJから起動する場合：
+
 メニューの`Run - Run WeatherForecastApplication`を選択するか、
+
 `WeatherForecastApplication`クラスの左にある緑色の三角マークをクリックしてください。
 
 ターミナル等から起動する場合：
+
 `weather-forecast-handson`フォルダに移動して以下のコマンドを実行してください。
 ```
 ./mvnw spring-boot:run
