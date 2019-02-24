@@ -58,7 +58,7 @@ IntelliJ IDEAで`demo`フォルダをMavenプロジェクトとしてインポ�
 
 IntelliJで`demo`フォルダを開き、内容物を確認していきます。
 
-- mvnw
+- mvnw, mvnw.cmd
   - Maven Wrapper
   - そもそもMavenとは？
     - Javaのプロジェクト管理ツールです。テストやコンパイルやjarの生成など行ってくれます
@@ -106,7 +106,7 @@ http://weather.livedoor.com/weather_hacks/webservice
 
 今回のアプリケーションのシーケンス図は以下の通りです。
 
-<img width="1000" alt="default" src="https://user-images.githubusercontent.com/29173876/52957235-9062fb00-33d4-11e9-8be4-f62713df7fab.png">
+<img width="800" alt="2019-02-24 16 49 41" src="https://user-images.githubusercontent.com/29173876/53296540-3dfe6000-3854-11e9-8d10-b1189d696420.png">
 
 この流れを頭に入れつつアプリケーションの実装を始めていきましょう！
 
