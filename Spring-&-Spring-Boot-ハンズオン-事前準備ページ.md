@@ -93,5 +93,12 @@ http://localhost:8080/weather
 
 <img width="413" alt="2019-02-16 15 55 37" src="https://user-images.githubusercontent.com/29173876/52895864-8fc73a80-3203-11e9-849f-2a00aca55661.png">
 
+動作確認が終わったらアプリケーションを終了させましょう。
+
+IntelliJで終了する場合は、起動ログの左のメニューの赤い四角をクリックします。
+
+ターミナル等から終了する場合は`control + c`です。
+
+
 ***
 以上で事前準備は終了です。
