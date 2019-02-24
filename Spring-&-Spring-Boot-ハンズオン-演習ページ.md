@@ -201,7 +201,7 @@ http://weather.livedoor.com/weather_hacks/webservice
 ### 演習3-1 コントローラのBean定義をしよう
 以下のファイルを開いて下さい。
 
-`src/main/java/com/example/weatherforecast/controller/WeatherController.java`
+`src/main/java/com/example/weatherforecast/controller/WeatherForecastController.java`
 
 このクラスが今回のアプリケーションのコントローラクラスになります。
 
@@ -212,7 +212,7 @@ http://weather.livedoor.com/weather_hacks/webservice
 ***
 ### 演習3-2 リクエストマッピングの設定をしよう
 
-`WeatherController`クラスの`getWeather`メソッドを確認して下さい。
+`WeatherForecastController`クラスの`getWeather`メソッドを確認して下さい。
 
 `/weather`というURLに`GET`メソッドでリクエストが来た時にこのメソッドの処理に入るようにしたいため、
 
@@ -331,22 +331,22 @@ public WeatherForecastServiceImpl(RestTemplate restTemplate) {
 ここからはコントローラ層でサービス層を利用するための実装をします。
 
 ***
-### 演習6-1 WeatherServiceをコンストラクタインジェクションしよう
+### 演習6-1 WeatherForecastServiceをコンストラクタインジェクションしよう
 
-再度`WeatherController`クラスを開いてください。
+再度`WeatherForecastController`クラスを開いてください。
 
-`src/main/java/com/example/weatherforecast/controller/WeatherController.java`
+`src/main/java/com/example/weatherforecast/controller/WeatherForecastController.java`
 
-コントローラクラスではWeatherServiceを使用したいので、コントローラクラスにWeatherServiceをインジェクションしましょう。
+コントローラクラスではWeatherForecastServiceを使用したいので、コントローラクラスにWeatherForecastServiceをインジェクションしましょう。
 
-WeatherControllerクラスのフィールドに以下をコピペします。
+WeatherForecastControllerクラスのフィールドに以下をコピペします。
 ```
 private final WeatherForecastService weatherForecastService;
 ```
 
 コントローラクラスのコンストラクタを作成し、コンストラクタインジェクションの設定をしましょう。
 
-以下のコードを`WeatherController`クラス内にコピペしてください。
+以下のコードを`WeatherForecastController`クラス内にコピペしてください。
 
 今回はコンストラクタは一つなので@Autowiredアノテーションは省略可能ですが、インジェクションしていることをわかりやすくするために付与します。
 ```
@@ -374,9 +374,9 @@ public WeatherForecastController(WeatherForecastService weatherForecastService) 
 ***
 ### 演習7-1 コントローラ層でModelに情報を詰めていることを確認しよう（編集不要）
 
-引き続き`WeatherController`クラスを見てください。
+引き続き`WeatherForecastController`クラスを見てください。
 
-`src/main/java/com/example/weatherforecast/controller/WeatherController.java`
+`src/main/java/com/example/weatherforecast/controller/WeatherForecastController.java`
 
 `getWeather`メソッドの中でサービスクラスを呼び出した後に以下の処理があることを確認してください。
 
@@ -400,7 +400,7 @@ model.addAttribute("forecasts", weatherForecast.getForecasts());
 ***
 ### 演習7-2 コントローラ層でビュー名を返していることを確認しよう（編集不要）
 
-引き続き`WeatherController`クラスを見てください。
+引き続き`WeatherForecastController`クラスを見てください。
 
 `model`へのデータのセット処理を呼び出した後に以下の処理があることを確認してください。
 
@@ -440,7 +440,7 @@ Thymeleafで文字列を表示している部分の説明をします。
 `${title}`の部分は先ほどコントローラクラスでmodelに設定したデータの名前と対応しています。
 
 ```
-// WeatherControllerクラスでmodelに値をセットしている部分
+// WeatherForecastControllerクラスでmodelに値をセットしている部分
 model.addAttribute("title", weatherForecast.getTitle());
 ```
 
@@ -472,7 +472,7 @@ model.addAttribute("title", weatherForecast.getTitle());
 `${forecasts}`の部分は先ほどコントローラクラスでmodelに設定したデータの名前と対応しています。
 
 ```
-// WeatherControllerクラスでmodelに値をセットしている部分
+// WeatherForecastControllerクラスでmodelに値をセットしている部分
 model.addAttribute("forecasts", weatherForecast.getForecasts());
 ```
 
@@ -519,9 +519,9 @@ https://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html
 
 CityEnumでスローされた例外をコントローラクラスでハンドリングする設定を追加します。
 
-再度`WeatherController`クラスを開いてください。
+再度`WeatherForecastController`クラスを開いてください。
 
-`src/main/java/com/example/weatherforecast/controller/WeatherController.java`
+`src/main/java/com/example/weatherforecast/controller/WeatherForecastController.java`
 
 クラス内の`handleError`メソッドを確認してください。
 
