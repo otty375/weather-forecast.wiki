@@ -91,6 +91,8 @@ IntelliJで`demo`フォルダを開き、内容物を確認していきます。
     - @ComponentScan
       - Springはこの目印があるクラスを起点にしてBeanを探していきます
 
+> 講義資料の対応ページ： [Spring Boot Starter](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=55)、[Auto Configuration](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=53)、[DIコンテナ登録の流れ（コンポーネントスキャン）](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=24)
+
 ***
 ## 演習1 weather-forecastアプリケーションの実装を始めよう
 
@@ -700,7 +702,7 @@ http://localhost:8080/weather?city=hoge
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::        (v2.1.2.RELEASE)
 
-2019-02-18 21:59:10.044  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : Starting WeatherForecastApplication v0.0.1-SNAPSHOT on xxx.local with PID 931 (/Users/xxx/project/workspace/weather-forecast/weather-forecast-handson/target/weather-forecast-0.0.1-SNAPSHOT.jar started by xxx in /Users/xxx/project/workspace/weather-forecast/weather-forecast-handson)
+2019-02-18 21:59:10.044  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : Starting WeatherForecastApplication v0.0.1-SNAPSHOT on xxx.local with PID 931 (/Users/xxx/project/workspace/weather-forecast/weather-forecast-handson/target/weather-forecast-handson-0.0.1-SNAPSHOT.jar started by xxx in /Users/xxx/project/workspace/weather-forecast/weather-forecast-handson)
 2019-02-18 21:59:10.049  INFO 931 --- [           main] c.e.w.WeatherForecastApplication         : No active profile set, falling back to default profiles: default
 2019-02-18 21:59:12.047  INFO 931 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
 2019-02-18 21:59:12.124  INFO 931 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
@@ -721,6 +723,8 @@ http://localhost:8080/weather?city=hoge
 2019-02-18 22:03:28.619  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
 2019-02-18 22:03:28.629  INFO 931 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 10 ms
 ```
+
+> 講義資料の対応ページ：[Stand-alone Application](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=58)、[DIコンテナ登録の図①（ApplicationContext）](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=25)、[SpringMVCの図（DispatcherServlet）](https://speakerdeck.com/otty375/spring-and-spring-boot-for-beginner?slide=37)
 
 ***
 ### 演習9-7 アプリケーションを終了しよう
