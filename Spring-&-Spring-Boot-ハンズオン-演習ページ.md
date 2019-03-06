@@ -31,15 +31,16 @@ https://start.spring.io/
 
 以下のようなページとなっています。
 
-<img width="1261" alt="2019-02-21 19 19 21" src="https://user-images.githubusercontent.com/29173876/53161648-b8896e80-360d-11e9-9c65-1dd09a692d38.png">
+<img width="1030" alt="2019-03-06 22 57 48" src="https://user-images.githubusercontent.com/29173876/53886622-c6a2aa80-4063-11e9-81b6-16bec59258a4.png">
 
-このページでビルドツールや言語やSpringBootのバーションを選択できます。
 
-またパッケージ名や依存パッケージの選択もできます。
+このページでビルドツールや言語やSpringBootのバーションを選択したりパッケージ名を設定したりできます。
 
-ページ下部の`Switch to the full version.`リンクを押すと以下のような画面が表示され詳細な設定を追加することができます。
+`Dependencies`で依存パッケージの検索と選択ができます。
 
-<img width="1174" alt="2019-02-21 19 19 42" src="https://user-images.githubusercontent.com/29173876/53161649-b8896e80-360d-11e9-8779-947e23e037ca.png">
+以下はWebで検索した例です。
+
+<img width="561" alt="2019-03-06 23 03 59" src="https://user-images.githubusercontent.com/29173876/53886801-2bf69b80-4064-11e9-9625-051b256806d5.png">
 
 今回はデフォルトの設定のままで構いませんので、`Generate Project`を押してダウンロードしましょう。
 
